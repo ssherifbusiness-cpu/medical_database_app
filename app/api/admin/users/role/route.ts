@@ -36,7 +36,12 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
-
+    if (userId === user.id) {
+        return NextResponse.json(
+            { error: "You can't change your own role" },
+            { status: 400 }
+        );
+    }
   const admin = createAdminClient();
   const { error: updateError } = await admin.auth.admin.updateUserById(userId, {
     app_metadata: { role },
@@ -71,7 +76,8 @@ export async function GET() {
       { error: "Sorry buddy, get ur perms up, what are you even doing here?" },
       { status: 403 },
     );
-  }
+    }
+
   const admin = createAdminClient();
 
   const { data, error: fetchError } = await admin.auth.admin.listUsers({
