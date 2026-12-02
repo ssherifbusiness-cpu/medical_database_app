@@ -35,11 +35,19 @@ export interface Appointment {
   location: string;
 }
 
+export interface Medication {
+  id: number;
+  name: string;
+  dosage: string;
+  frequency: string;
+}
+
 export interface PortalData {
   patient: Patient;
   vitals: Record<string, Vital>;
   labs: LabResult[];
   appointments: Appointment[];
+  medications: Medication[];
 }
 
 type LabStatus = "low" | "normal" | "high";
@@ -56,6 +64,7 @@ const INITIAL_DATA: PortalData = {
   vitals: {},
   labs: [],
   appointments: [],
+  medications: [],
 };
 
 const DEFAULT_VITALS = [
@@ -93,7 +102,6 @@ export default function PatientPortal() {
 
     async function loadPortalData() {
       try {
-        // TODO: Replace with actual API call
         const response = INITIAL_DATA;
         if (isMounted) {
           setData(response);
@@ -115,14 +123,55 @@ export default function PatientPortal() {
     setTheme(isCurrentlyDark ? "light" : "dark");
   };
 
-  const { patient, vitals, labs, appointments } = data;
+  const { patient, vitals, labs, appointments, medications } = data;
   const flaggedLabs = labs.filter((lab) => getLabStatus(lab) !== "normal");
   const nextAppointment = appointments[0];
   const firstName = patient.name ? patient.name.split(" ")[0] : "";
+  const initials = patient.name
+    ? patient.name
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0].toUpperCase())
+        .join("")
+    : "";
 
   return (
     <div ref={containerRef} className={styles.container} data-theme={theme}>
-      <main className={`{styles.main} w-screen`}>
+      <aside className={styles.sidebar} aria-label="Patient profile">
+        <div className={styles.profile}>
+          <div className={styles.avatar} aria-hidden="true">
+            {initials || "?"}
+          </div>
+          <div>
+            <div className={styles.profileName}>{patient.name || "Your name"}</div>
+            <p className={styles.profileMeta}>
+              {patient.mrn ? `MRN ${patient.mrn}` : "Patient"}
+            </p>
+          </div>
+        </div>
+
+        <section className={styles.meds} aria-label="Medications">
+          <h2 className={styles.medsTitle}>Medications</h2>
+          {medications.length > 0 ? (
+            <ul className={styles.medList}>
+              {medications.map((med) => (
+                <li key={med.id} className={styles.medItem}>
+                  <span className={styles.medName}>{med.name}</span>
+                  <span className={styles.profileMeta}>
+                    {med.dosage} · {med.frequency}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={styles.profileMeta}>No medications on file.</p>
+          )}
+        </section>
+      </aside>
+
+      <div className={styles.content}>
+      <main className={styles.main}>
         <header className={styles.header}>
           <div>
             <h1 className={styles.title}>
@@ -216,6 +265,7 @@ export default function PatientPortal() {
           </section>
         </div>
       </main>
+      </div>
     </div>
   );
 }
