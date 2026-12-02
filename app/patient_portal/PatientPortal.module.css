@@ -19,6 +19,11 @@
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.5;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  flex: 1 1 auto;
+  box-sizing: border-box;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -53,8 +58,116 @@
   color-scheme: dark;
 }
 
+.sidebar {
+  flex: 0 0 260px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: var(--header-h);
+  align-self: flex-start;
+  height: calc(100vh - var(--header-h));
+  overflow-y: auto;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--brand-ink);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.profileName {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.profileMeta {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navLink {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.navLink:hover {
+  background: var(--tint);
+}
+
+.navLink:focus-visible,
+.themeBtn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.meds {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.medsTitle {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+}
+
+.medList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.medItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.medName {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.content {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .main {
-  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
   padding: 32px 24px;
 }
 
@@ -186,14 +299,3 @@
 .tagBad {
   color: var(--bad);
 }
-
-.main {
-    padding: 20px 16px;
-  }
-  .vitalItem {
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-  }
-  .vitalItem:last-child {
-    border-bottom: none;
-  }
