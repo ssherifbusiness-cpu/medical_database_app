@@ -138,37 +138,6 @@ export default function PatientPortal() {
 
   return (
     <div ref={containerRef} className={styles.container} data-theme={theme}>
-      <aside className={styles.sidebar} aria-label="Patient profile">
-        <div className={styles.profile}>
-          <div className={styles.avatar} aria-hidden="true">
-            {initials || "?"}
-          </div>
-          <div>
-            <div className={styles.profileName}>{patient.name || "Your name"}</div>
-            <p className={styles.profileMeta}>
-              {patient.mrn ? `MRN ${patient.mrn}` : "Patient"}
-            </p>
-          </div>
-        </div>
-
-        <section className={styles.meds} aria-label="Medications">
-          <h2 className={styles.medsTitle}>Medications</h2>
-          {medications.length > 0 ? (
-            <ul className={styles.medList}>
-              {medications.map((med) => (
-                <li key={med.id} className={styles.medItem}>
-                  <span className={styles.medName}>{med.name}</span>
-                  <span className={styles.profileMeta}>
-                    {med.dosage} · {med.frequency}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className={styles.profileMeta}>No medications on file.</p>
-          )}
-        </section>
-      </aside>
 
       <div className={styles.content}>
       <main className={styles.main}>
