@@ -1,7 +1,7 @@
-export default function Appointmnets() {
+export default function appointments() {
   return (
     <div>
-      <h1>Appointmnets</h1>
+      <h1>Appointments</h1>
     </div>
   )
 }
