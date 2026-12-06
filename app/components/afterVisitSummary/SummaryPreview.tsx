@@ -1,15 +1,28 @@
 // this is now the preview file. 
 
-import { PDFViewer } from "@react-pdf/renderer";
+import { PDFViewer, PDFDownloadLink } from "@react-pdf/renderer";   // using semi-colons is good practice btw if you're judging me. The Java in me will have it no other way. 
 import SummaryPdf, { type SummaryFields } from "./SummaryPdf";
 
+
 export default function SummaryPreview({ summary }: { summary: SummaryFields }) {
+  const pdfDocument = <SummaryPdf summary={summary} />;
+
   return (
-    <PDFViewer width="100%" height={500}>
-      <SummaryPdf summary={summary} />
-    </PDFViewer>
+    <>
+      <PDFViewer width="100%" height={500}>
+        {pdfDocument}
+      </PDFViewer>
+
+      <PDFDownloadLink
+        document={pdfDocument}
+        fileName="after-visit-summary.pdf"
+        className="underline"
+      >
+        {({ loading, error }) => {
+          if (error) return "Could not prepare PDF";
+          return loading ? "Preparing PDF..." : "Download After Visit Summary";
+        }}
+      </PDFDownloadLink>
+    </>
   );
 }
-
-
-

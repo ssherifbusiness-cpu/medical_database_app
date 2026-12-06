@@ -31,7 +31,7 @@
 // });
 'use client'
 
-import { useRef } from "react";
+import { useRef, useState} from "react";
 import dynamic from "next/dynamic";
 
 const SummaryPreview = dynamic(() => import("./SummaryPreview"), {
@@ -40,6 +40,7 @@ const SummaryPreview = dynamic(() => import("./SummaryPreview"), {
 
 export default function SummaryForm() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [visitNotes, setVisitNotes] = useState("This is a sample visit note.1");
 
   function openDialog() {
     dialogRef.current?.showModal();
@@ -57,14 +58,24 @@ export default function SummaryForm() {
 
       <button type="button" onClick={() => alert("You clicked me!")}>
         Trigger alert
-      </button>
+             </button>
+               const [visitNotes, setVisitNotes] = useState("This is a sample visit note.");
+             <dialog
+               ref={dialogRef}
+                aria-label="After visit summary"
+              className="m-auto rounded border p-4"
+              >
+            <label className="block">
+             Visit notes
+              <textarea
+              className="block w-full rounded border p-2"
+             rows={4}
+              value={visitNotes}
+             onChange={(event) => setVisitNotes(event.target.value)}
+         />
+        </label>
 
-      <dialog
-        ref={dialogRef}
-        aria-label="After visit summary"
-        className="m-auto rounded border p-4"
-      >
-        <p><SummaryPreview summary={{ visitNotes: "This is a sample visit note." }} /></p>
+    <SummaryPreview summary={{ visitNotes }} />
 
         <button type="button" onClick={closeDialog}>
           Close dialog
