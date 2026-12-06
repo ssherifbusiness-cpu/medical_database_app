@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./PatientPortal.module.css";
+import PatientSummary from "@/app/components/afterVisitSummary/PatientSummary"; // patient version of after visit summary 
 
 export interface Patient {
-  name: string;
+  name: string;   // yessssss, give in to the semi-colon
   dob: string;
   mrn: string;
   provider: string;
@@ -136,12 +137,13 @@ export default function PatientPortal() {
         .join("")
     : "";
 
-  return (
+  return (                                                                                    // Jacob S needs this as a locator. 
     <div ref={containerRef} className={styles.container} data-theme={theme}>
 
       <div className={styles.content}>
       <main className={styles.main}>
-        <header className={styles.header}>
+        <header className={styles.header}> 
+          <PatientSummary />
           <div>
             <h1 className={styles.title}>
               {firstName ? `Welcome back, ${firstName}` : "Patient Portal"}

@@ -73,7 +73,7 @@ function updateSection(field: keyof SummaryFields, value: string) {     // used 
     dialogRef.current?.close();
   }
 
-  async function saveSummary() {
+  async function saveSummary(release = false) {
   const supabase = createClient();
 
   const { error } = await supabase
@@ -82,6 +82,7 @@ function updateSection(field: keyof SummaryFields, value: string) {     // used 
       {
         appointment_id: appointmentId,
         fields: summary,
+        ...(release ? { released_fields: summary } : {}),
         updated_at: new Date().toISOString(),
       },
       { onConflict: "appointment_id" }
@@ -121,8 +122,11 @@ function updateSection(field: keyof SummaryFields, value: string) {     // used 
         <button type="button" onClick={closeDialog}>
           Close dialog
         </button>
-        <button type="button" onClick={saveSummary}>
+        <button type="button" onClick={() => saveSummary()}>
           Save Summary
+        </button>
+        <button type="button" onClick={() => saveSummary(true)}>
+          Release to Patient
         </button>
       </dialog>
     </>
