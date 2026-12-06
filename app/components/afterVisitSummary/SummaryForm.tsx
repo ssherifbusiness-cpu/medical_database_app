@@ -69,6 +69,28 @@ function updateSection(field: keyof SummaryFields, value: string) {
     dialogRef.current?.close();
   }
 
+  async function saveSummary() {
+  const supabase = createClient();
+
+  const { error } = await supabase
+    .from("after_visit_summaries")
+    .upsert(
+      {
+        appointment_id: appointmentId,
+        fields: summary,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "appointment_id" }
+    );
+
+  if (error) {
+    console.error("Summary save failed", error.code, error.message);
+    alert("Could not save the summary.");
+    return;
+  }
+
+  alert("Summary saved.");
+}
   return (
     <>
       <button type="button" onClick={openDialog}>
@@ -94,6 +116,9 @@ function updateSection(field: keyof SummaryFields, value: string) {
               
         <button type="button" onClick={closeDialog}>
           Close dialog
+        </button>
+        <button type="button" onClick={saveSummary}>
+          Save Summary
         </button>
       </dialog>
     </>
