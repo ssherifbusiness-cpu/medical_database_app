@@ -32,6 +32,11 @@
 'use client'
 
 import { useRef } from "react";
+import dynamic from "next/dynamic";
+
+const SummaryPreview = dynamic(() => import("./SummaryPreview"), {
+  ssr: false,
+});
 
 export default function SummaryForm() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -59,7 +64,7 @@ export default function SummaryForm() {
         aria-label="After visit summary"
         className="m-auto rounded border p-4"
       >
-        <p>The PDF preview will go here.</p>
+        <p><SummaryPreview summary={{ visitNotes: "This is a sample visit note." }} /></p>
 
         <button type="button" onClick={closeDialog}>
           Close dialog
