@@ -64,8 +64,6 @@ function updateSection(field: keyof SummaryFields, value: string) {
                 aria-label="After visit summary"
               className="m-auto rounded border p-4"
               >
-            <label className="block">
-             Visit notes
              {summarySections.map(({ field, label }) => (
   <label className="mb-3 block" key={field}>
     {label}
@@ -79,10 +77,6 @@ function updateSection(field: keyof SummaryFields, value: string) {
 ))}
 <SummaryPreview summary={summary} />
               
-        </label>
-
-    <SummaryPreview summary={{ visitNotes }} />
-
         <button type="button" onClick={closeDialog}>
           Close dialog
         </button>
