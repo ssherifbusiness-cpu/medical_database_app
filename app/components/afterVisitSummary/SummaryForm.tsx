@@ -39,9 +39,9 @@ const SummaryPreview = dynamic(() => import("./SummaryPreview"), {
   ssr: false,
 });
 
-export default function SummaryForm() {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const [summary, setSummary] = useState(emptySummary);
+export default function SummaryForm({ appointmentId }: { appointmentId: number }) {  
+    const dialogRef = useRef<HTMLDialogElement>(null);
+    const [summary, setSummary] = useState(emptySummary);
 
 function updateSection(field: keyof SummaryFields, value: string) {
   setSummary((previous) => ({ ...previous, [field]: value }));
