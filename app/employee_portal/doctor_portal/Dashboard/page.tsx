@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
+import SummaryForm from '@/app/components/afterVisitSummary/SummaryForm';   // Jacob Slinde's
 
 export default async function DoctorDashboard() {
     const supabase = await createClient();
@@ -24,7 +25,8 @@ export default async function DoctorDashboard() {
         <section className="mt-6">
             <h2 className="text-xl font-semibold mb-2">My Appointments</h2>
             <p className="text-gray-600">Here you can view and manage your appointments.</p>
-        </section>
+            <SummaryForm />
+        </section> 
         </main>
     );
 }

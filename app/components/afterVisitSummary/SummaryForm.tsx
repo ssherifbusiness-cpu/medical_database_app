@@ -55,11 +55,6 @@ export default function SummaryForm() {
       <button type="button" onClick={openDialog}>
         Open After Visit Summary
       </button>
-
-      <button type="button" onClick={() => alert("You clicked me!")}>
-        Trigger alert
-             </button>
-               const [visitNotes, setVisitNotes] = useState("This is a sample visit note.");
              <dialog
                ref={dialogRef}
                 aria-label="After visit summary"
