@@ -39,12 +39,16 @@ import { createClient } from "@/utils/supabase/client";     // need to talk with
 const SummaryPreview = dynamic(() => import("./SummaryPreview"), {
   ssr: false,
 });
+type SummaryFormProps = {
+    appointmentId: number;
+    visitDetails: Pick<SummaryFields, "patientName" | "dateOfBirth" | "visitDate" | "clinician">;
+};
 
-export default function SummaryForm({ appointmentId }: { appointmentId: number }) {  
+export default function SummaryForm({ appointmentId, visitDetails }: SummaryFormProps) {    // details for popup
     const dialogRef = useRef<HTMLDialogElement>(null);
     const [summary, setSummary] = useState(emptySummary);
 
-function updateSection(field: keyof SummaryFields, value: string) {
+function updateSection(field: keyof SummaryFields, value: string) {     // used here
   setSummary((previous) => ({ ...previous, [field]: value }));
 }
   async function openDialog() {     // opendDialog updated for supabase. 
@@ -61,7 +65,7 @@ function updateSection(field: keyof SummaryFields, value: string) {
     return;
   }
 
-  setSummary({ ...emptySummary, ...(data?.fields ?? {}) });
+  setSummary({ ...emptySummary, ...(data?.fields ?? {}), ...visitDetails }); 
   dialogRef.current?.showModal();
 }
 
