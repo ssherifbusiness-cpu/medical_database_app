@@ -34,6 +34,7 @@
 import { useRef, useState} from "react";
 import dynamic from "next/dynamic";
 import { emptySummary, summarySections, type SummaryFields } from "./summaryTemplate";
+import { createClient } from "@/utils/supabase/client";     // need to talk with the DB
 
 const SummaryPreview = dynamic(() => import("./SummaryPreview"), {
   ssr: false,
@@ -46,9 +47,23 @@ export default function SummaryForm({ appointmentId }: { appointmentId: number }
 function updateSection(field: keyof SummaryFields, value: string) {
   setSummary((previous) => ({ ...previous, [field]: value }));
 }
-  function openDialog() {
-    dialogRef.current?.showModal();
+  async function openDialog() {     // opendDialog updated for supabase. 
+  const supabase = createClient();
+
+  const { data, error } = await supabase
+    .from("after_visit_summaries")
+    .select("fields")
+    .eq("appointment_id", appointmentId)
+    .maybeSingle();
+
+  if (error) {
+    alert("Could not load the summary.");
+    return;
   }
+
+  setSummary({ ...emptySummary, ...(data?.fields ?? {}) });
+  dialogRef.current?.showModal();
+}
 
   function closeDialog() {
     dialogRef.current?.close();
