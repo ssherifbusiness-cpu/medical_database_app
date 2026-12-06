@@ -1,8 +1,8 @@
 // this is now the preview file. 
 
 import { PDFViewer, PDFDownloadLink } from "@react-pdf/renderer";   // using semi-colons is good practice btw if you're judging me. The Java in me will have it no other way. 
-import SummaryPdf, { type SummaryFields } from "./SummaryPdf";
-
+import SummaryPdf from "./SummaryPdf";
+import type { SummaryFields } from "./summaryTemplate";
 
 export default function SummaryPreview({ summary }: { summary: SummaryFields }) {
   const pdfDocument = <SummaryPdf summary={summary} />;

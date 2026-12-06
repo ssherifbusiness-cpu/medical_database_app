@@ -33,6 +33,7 @@
 
 import { useRef, useState} from "react";
 import dynamic from "next/dynamic";
+import { emptySummary, summarySections, type SummaryFields } from "./summaryTemplate";
 
 const SummaryPreview = dynamic(() => import("./SummaryPreview"), {
   ssr: false,
@@ -40,8 +41,11 @@ const SummaryPreview = dynamic(() => import("./SummaryPreview"), {
 
 export default function SummaryForm() {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [visitNotes, setVisitNotes] = useState("This is a sample visit note.1");
+  const [summary, setSummary] = useState(emptySummary);
 
+function updateSection(field: keyof SummaryFields, value: string) {
+  setSummary((previous) => ({ ...previous, [field]: value }));
+}
   function openDialog() {
     dialogRef.current?.showModal();
   }
@@ -62,12 +66,19 @@ export default function SummaryForm() {
               >
             <label className="block">
              Visit notes
-              <textarea
-              className="block w-full rounded border p-2"
-             rows={4}
-              value={visitNotes}
-             onChange={(event) => setVisitNotes(event.target.value)}
-         />
+             {summarySections.map(({ field, label }) => (
+  <label className="mb-3 block" key={field}>
+    {label}
+    <textarea
+      className="block w-full rounded border p-2"
+      rows={2}
+      value={summary[field]}
+      onChange={(event) => updateSection(field, event.target.value)}
+    />
+  </label>
+))}
+<SummaryPreview summary={summary} />
+              
         </label>
 
     <SummaryPreview summary={{ visitNotes }} />
