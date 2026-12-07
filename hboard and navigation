@@ -1,0 +1,111 @@
+[1mdiff --git a/app/employee_portal/doctor_portal/Dashboard/page.tsx b/app/employee_portal/doctor_portal/Dashboard/page.tsx[m
+[1mnew file mode 100644[m
+[1mindex 0000000..b5a771f[m
+[1m--- /dev/null[m
+[1m+++ b/app/employee_portal/doctor_portal/Dashboard/page.tsx[m
+[36m@@ -0,0 +1,30 @@[m
+[32m+[m[32mimport { redirect } from "next/navigation";[m
+[32m+[m[32mimport { createClient } from "@/utils/supabase/server";[m
+[32m+[m
+[32m+[m[32mexport default async function DoctorDashboard() {[m
+[32m+[m[32m    const supabase = await createClient();[m
+[32m+[m
+[32m+[m[32m    const { data: { user }, error } = await supabase.auth.getUser();[m
+[32m+[m
+[32m+[m[32m    if (error || !user) {[m
+[32m+[m[32m        redirect('/welcome')[m
+[32m+[m[32m    }[m
+[32m+[m[32m    if (user.app_metadata?.role !== 'doctor') {[m
+[32m+[m[32m        redirect('/');[m
+[32m+[m[32m    }[m
+[32m+[m[32m    return ([m
+[32m+[m[32m        <main className="p-6">[m
+[32m+[m[32m            <h1 className="text-2xl font-bold mb-4">Doctor Dashboard</h1>[m
+[32m+[m[32m        <p className="text-lg">Welcome, {user.email}!</p>[m
+[32m+[m[32m        <section className="mt-6">[m
+[32m+[m[32m            <h2 className="text-xl font-semibold mb-2">My Patients</h2>[m
+[32m+[m[32m            <p className="text-gray-600">Here you can view and manage your patients.</p>[m
+[32m+[m[32m        </section>[m
+[32m+[m
+[32m+[m[32m        <section className="mt-6">[m
+[32m+[m[32m            <h2 className="text-xl font-semibold mb-2">My Appointments</h2>[m
+[32m+[m[32m            <p className="text-gray-600">Here you can view and manage your appointments.</p>[m
+[32m+[m[32m        </section>[m
+[32m+[m[32m        </main>[m
+[32m+[m[32m    );[m
+[32m+[m[32m}[m
+[1mdiff --git a/app/employee_portal/doctor_portal/components/Sidebar.tsx b/app/employee_portal/doctor_portal/components/Sidebar.tsx[m
+[1mnew file mode 100644[m
+[1mindex 0000000..ed77ba2[m
+[1m--- /dev/null[m
+[1m+++ b/app/employee_portal/doctor_portal/components/Sidebar.tsx[m
+[36m@@ -0,0 +1,10 @@[m
+[32m+[m[32mimport Link from "next/link";[m
+[32m+[m
+[32m+[m[32mexport default function Sidebar() {[m
+[32m+[m[32m    return ([m
+[32m+[m[32m        <nav className="z-1 sidebar h-full flex flex-col sticky"[m
+[32m+[m[32m        aria-label="Doctor Portal Sidebar">[m
+[32m+[m[32m            <Link href="/employee_portal/doctor_portal/Dashboard" className="p-2 sidebar_element">Dashboard</Link>[m
+[32m+[m[32m            </nav>[m
+[32m+[m[32m    );[m
+[32m+[m[32m}[m
+\ No newline at end of file[m
+[1mdiff --git a/app/employee_portal/doctor_portal/layout.tsx b/app/employee_portal/doctor_portal/layout.tsx[m
+[1mnew file mode 100644[m
+[1mindex 0000000..3a99517[m
+[1m--- /dev/null[m
+[1m+++ b/app/employee_portal/doctor_portal/layout.tsx[m
+[36m@@ -0,0 +1,22 @@[m
+[32m+[m[32mimport type { ReactNode } from "react";[m
+[32m+[m[32mimport Sidebar from "./components/Sidebar";[m
+[32m+[m
+[32m+[m[32mexport default function DoctorPortalLayout({[m
+[32m+[m[32m    children,[m
+[32m+[m[32m}: {[m
+[32m+[m[32m    children: ReactNode;[m
+[32m+[m[32m}) {[m
+[32m+[m[32m    return ([m
+[32m+[m[32m        <div className="flex min-w-full">[m
+[32m+[m[32m            {/* Doctor Portal Sidebar */}[m
+[32m+[m[32m            <div className="sticky top-[var(--header-height)] h-[calc(100vh-var(--header-height))] shrink-0 z-1">[m
+[32m+[m[32m                <Sidebar />[m
+[32m+[m[32m            </div>[m
+[32m+[m
+[32m+[m[32m            {/* Main Doctor Portal Content */}[m
+[32m+[m[32m            <div className="p-2 min-w-0 flex-1 overflow-x-auto">[m
+[32m+[m[32m                {children}[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m    );[m
+[32m+[m[32m}[m
+[1mdiff --git a/app/employee_portal/doctor_portal/page.tsx b/app/employee_portal/doctor_portal/page.tsx[m
+[1mindex 64f437b..a9b9d26 100644[m
+[1m--- a/app/employee_portal/doctor_portal/page.tsx[m
+[1m+++ b/app/employee_portal/doctor_portal/page.tsx[m
+[36m@@ -1,7 +1,17 @@[m
+[31m-export default function DoctorPortal() {[m
+[31m-  return ([m
+[31m-    <div>[m
+[31m-      <h1>Doctor Portal</h1>[m
+[31m-    </div>[m
+[31m-  )[m
+[31m-}[m
+[32m+[m[32mimport { redirect } from "next/navigation";[m
+[32m+[m[32mimport { createClient } from "@/utils/supabase/server";[m
+[32m+[m
+[32m+[m[32mexport default async function DoctorPortal() {[m
+[32m+[m[32m    const supabase = await createClient();[m
+[32m+[m
+[32m+[m[32m    const { data: { user }, error } = await supabase.auth.getUser();[m
+[32m+[m
+[32m+[m[32m    if (error || !user) {[m
+[32m+[m[32m        redirect('/welcome')[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    if (user.app_metadata?.role !== 'doctor') {[m
+[32m+[m[32m        redirect('/');[m
+[32m+[m[32m    }[m
+[32m+[m[32m    redirect ('/employee_portal/doctor_portal/Dashboard');[m
+[32m+[m[32m  }[m
+\ No newline at end of file[m
