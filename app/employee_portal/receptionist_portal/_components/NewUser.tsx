@@ -29,6 +29,8 @@ export default function NewUser() {
     const role = formData.get("role") as string
     const email = formData.get("email") as string
     const password = formData.get("password") as string
+    const first_name = formData.get("first_name") as string
+    const last_name = formData.get("last_name") as string
 
     const supabase = await createClient();
 
@@ -48,7 +50,9 @@ export default function NewUser() {
       body: JSON.stringify({
         email,
         password,
-        role
+        role,
+        first_name,
+        last_name,
       })
     })
 
@@ -98,6 +102,14 @@ export default function NewUser() {
               <div className="flex gap-2">
                 <label>Password:</label>
                 <input type="password" name="password" placeholder="Enter a password" required />
+              </div>
+              <div className="flex gap-2">
+                <label>First Name</label>
+                <input type="text" id="first_name" name="first_name" placeholder="Enter first name" required />
+              </div>
+              <div className="flex gap-2">
+                <label>Last Name</label>
+                <input type="text" id="last_name" name="last_name" placeholder="Enter last name" required />
               </div>
               <button className="action_button w-fit" type="submit" >Submit</button>
             </form>

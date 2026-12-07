@@ -24,8 +24,14 @@ export async function POST(request: Request) {
     )
   }
 
-  const { email, password } = await request.json()
-  // TODO:: Add some testing of email, pw, and role feilds
+  const { email, password, first_name, last_name } = await request.json()
+
+  if (!email.trim() || !password || !first_name?.trim() || !last_name?.trim()) {
+    return NextResponse.json(
+      { error: "All fields are required" },
+      { status: 400 }
+    )
+  }
 
   const admin = createAdminClient()
   const { data, error } = await admin.auth.admin.createUser({
@@ -34,6 +40,10 @@ export async function POST(request: Request) {
     email_confirm: true,
     app_metadata: {
       role: "patient",
+    },
+    user_metadata: {
+      first_name: first_name.trim(),
+      last_name: last_name.trim(),
     },
   })
 
@@ -44,9 +54,29 @@ export async function POST(request: Request) {
     )
   }
 
+  const { data: patient, error: patientError } = await admin
+    .from("patients")
+    .insert({
+      auth_user_id: data.user.id,
+      first_name: first_name.trim(),
+      last_name: last_name.trim(),
+    })
+    .select()
+    .single()
+
+  if (patientError) {
+    await admin.auth.admin.deleteUser(data.user.id)
+
+    return NextResponse.json(
+      { error: patientError.message },
+      { status: 500 }
+    )
+  }
+
   return NextResponse.json({
     message: "User created successfully",
     user: data.user,
+    patient: patient,
   })
 }
 

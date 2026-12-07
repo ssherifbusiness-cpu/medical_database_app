@@ -1,5 +1,6 @@
 'use client'
 import { useState } from "react";
+import NewAppointment from "../_components/NewAppointment";
 
 type User = {
   id: string;
@@ -68,9 +69,8 @@ export default function Appointmnets() {
   return (
     <div>
       <h1>Appointmnets</h1>
-      <button className="action_button">+ New Appointment</button>
+      <NewAppointment />
       <div className="flex flex-col gap-4">
-        <div>User Management</div>
         <table className="w-fit">
           <tbody>
             {users.map((user) => (
