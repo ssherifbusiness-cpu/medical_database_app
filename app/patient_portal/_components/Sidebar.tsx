@@ -60,9 +60,9 @@ const INITIAL_DATA: PortalData = {
 };
 
 
-export default function Sidebar(){
-  const [data, setData] = useState<PortalData>(INITIAL_DATA);
-      const { patient, vitals, labs, appointments, medications } = data;
+export default async function Sidebar(){
+  const [initialData, setInitialData] = useState<PortalData>(INITIAL_DATA);
+      const { patient, vitals, labs, appointments, medications } = initialData;
   const initials = patient.name
 
     return( 
