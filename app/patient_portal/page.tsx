@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./PatientPortal.module.css";
+import PatientSummary from "@/app/components/afterVisitSummary/PatientSummary"; // patient version of after visit summary 
 
 export interface Patient {
-  name: string;
+  name: string;   // yessssss, give in to the semi-colon
   dob: string;
   mrn: string;
   provider: string;
@@ -35,11 +36,19 @@ export interface Appointment {
   location: string;
 }
 
+export interface Medication {
+  id: number;
+  name: string;
+  dosage: string;
+  frequency: string;
+}
+
 export interface PortalData {
   patient: Patient;
   vitals: Record<string, Vital>;
   labs: LabResult[];
   appointments: Appointment[];
+  medications: Medication[];
 }
 
 type LabStatus = "low" | "normal" | "high";
@@ -56,6 +65,7 @@ const INITIAL_DATA: PortalData = {
   vitals: {},
   labs: [],
   appointments: [],
+  medications: [],
 };
 
 const DEFAULT_VITALS = [
@@ -93,7 +103,6 @@ export default function PatientPortal() {
 
     async function loadPortalData() {
       try {
-        // TODO: Replace with actual API call
         const response = INITIAL_DATA;
         if (isMounted) {
           setData(response);
@@ -115,15 +124,26 @@ export default function PatientPortal() {
     setTheme(isCurrentlyDark ? "light" : "dark");
   };
 
-  const { patient, vitals, labs, appointments } = data;
+  const { patient, vitals, labs, appointments, medications } = data;
   const flaggedLabs = labs.filter((lab) => getLabStatus(lab) !== "normal");
   const nextAppointment = appointments[0];
   const firstName = patient.name ? patient.name.split(" ")[0] : "";
+  const initials = patient.name
+    ? patient.name
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0].toUpperCase())
+        .join("")
+    : "";
 
-  return (
+  return (                                                                                    // Jacob S needs this as a locator. 
     <div ref={containerRef} className={styles.container} data-theme={theme}>
-      <main className={`{styles.main} w-screen`}>
-        <header className={styles.header}>
+
+      <div className={styles.content}>
+      <main className={styles.main}>
+        <header className={styles.header}> 
+          <PatientSummary />
           <div>
             <h1 className={styles.title}>
               {firstName ? `Welcome back, ${firstName}` : "Patient Portal"}
@@ -216,6 +236,7 @@ export default function PatientPortal() {
           </section>
         </div>
       </main>
+      </div>
     </div>
   );
 }

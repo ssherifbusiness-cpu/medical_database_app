@@ -7,8 +7,8 @@ export default function Welcome() {
             <section className="home-main-box">
                 <div className="home-main-content">
                     <h2>Welcome to MYTHICorp</h2>
-                    <Link href="/patient-portal">
-                        Go to Patient Portal
+                    <Link href="/privacypolicy">
+                        Go to Privacy Policy
                      </Link>
                     <p className="home-description">
                         A secure medical database where accessing your

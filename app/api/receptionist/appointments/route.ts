@@ -6,7 +6,10 @@ const TIMEZONE = "America/Chicago";
 const APPOINTMENT_DURATION = 30;
 
 // Check the user's role
-async function authorizeReceptionist() {
+async function authorizeReceptionist(): Promise<
+  | { authorized: true }
+  | { authorized: false; response: NextResponse }
+> {
   const supabase = await createClient();
 
   const {
@@ -36,7 +39,7 @@ async function authorizeReceptionist() {
     };
   }
 
-  return { authorized: true, response: null };
+  return { authorized: true };
 }
 
 // Validate YYYY-MM-DD dates

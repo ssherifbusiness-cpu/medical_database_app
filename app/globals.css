@@ -430,5 +430,5 @@ td {
 .information-card p {
   font-size: 30px;
   font-weight: bold;
-  color: var(--color-action);
+  color: var(--color-action)
 }
