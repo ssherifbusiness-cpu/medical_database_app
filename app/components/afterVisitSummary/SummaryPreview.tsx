@@ -14,6 +14,7 @@ export default function SummaryPreview({ summary }: { summary: SummaryFields }) 
       </PDFViewer>
 
       <PDFDownloadLink
+        key={JSON.stringify(summary)}       // this fixes the error that the download link wouldn't refresh on update
         document={pdfDocument}
         fileName="after-visit-summary.pdf"
         className="underline"
