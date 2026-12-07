@@ -172,7 +172,6 @@ export default function LoginMenu() {
               <input id="password" type="password" name="password" placeholder="Enter a password" required />
             </div>
             <button onClick={() => setIsSignUp(false)} className="action_button w-fit" type="submit" >Login</button>
-            <button onClick={() => setIsSignUp(true)} className="action_button w-fit" type="submit" >Sign Up</button>
           </form>
 
           <div className="flex gap-2 w-max">
