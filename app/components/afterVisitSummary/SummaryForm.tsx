@@ -35,6 +35,7 @@ import { useRef, useState} from "react";
 import dynamic from "next/dynamic";
 import { emptySummary, summarySections, type SummaryFields } from "./summaryTemplate";
 import { createClient } from "@/utils/supabase/client";     // need to talk with the DB
+import UniversalDoubleClickGuard from "@/app/components/UniversalDoubleClickGuard";
 
 const SummaryPreview = dynamic(() => import("./SummaryPreview"), {
   ssr: false,
@@ -127,21 +128,21 @@ function updateSection(field: keyof SummaryFields, value: string) {     // used 
         className="rounded-md px-3 py-2 text-sm hover:underline"  // refactored buttons in avs view to proper format. 
       >
         Close
-      </button>
-      <button
-        type="button"
-        onClick={() => saveSummary()}
+        </button>
+      <UniversalDoubleClickGuard
+        action={saveSummary}
+        loadingText="Saving summary..."
         className="rounded-md border border-current/30 px-3 py-2 text-sm font-medium hover:opacity-75"
       >
         Save Summary
-      </button>
-      <button
-        type="button"
-        onClick={() => saveSummary(true)}
-        className="action_button text-sm font-medium"
+      </UniversalDoubleClickGuard>
+      <UniversalDoubleClickGuard
+        action={() => saveSummary(true)}
+        loadingText="Releasing summary..."
+        className="rounded-md border border-current/30 px-3 py-2 text-sm font-medium hover:opacity-75"
       >
         Release to Patient
-      </button>
+      </UniversalDoubleClickGuard>
     </>
   }
 />
