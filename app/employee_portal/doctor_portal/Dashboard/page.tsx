@@ -1,8 +1,7 @@
-
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
-import SummaryForm from '@/app/components/afterVisitSummary/SummaryForm';   // Jacob Slinde's
+import SummaryForm from "@/app/components/afterVisitSummary/SummaryForm";
 
 export default async function DoctorDashboard() {
     const supabase = await createClient();
@@ -21,32 +20,51 @@ export default async function DoctorDashboard() {
         redirect("/");
     }
 
-    // Get appointments assigned to this doctor
-    const { data: appointments, error: appointmentsError } = await supabase
+    // Retrieve and count appointments assigned to the logged-in doctor
+    const {
+        data: appointments,
+        count: appointmentCount,
+        error: appointmentError
+    } = await supabase
         .from("appointments")
-        .select("id, patient_id, scheduled_start_at")
+        .select("id, patient_id, scheduled_start_at", {
+            count: "exact"
+        })
         .eq("attending_employee_id", user.id)
         .order("scheduled_start_at", { ascending: true });
 
-    // Get the patient IDs from those appointments
+    // Retrieve a preview of the doctor's assigned patients
+    const {
+        data: patients,
+        count: patientCount,
+        error: patientError
+    } = await supabase
+        .from("patients")
+        .select("id, first_name, last_name", {
+            count: "exact"
+        })
+        .order("last_name", { ascending: true })
+        .limit(5);
+
+    // Get the unique patient IDs associated with the doctor's appointments
     const patientIds = [
         ...new Set(
-            (appointments ?? []).map((appointment) => appointment.patient_id)
-        ),
+            (appointments ?? [])
+                .map((appointment) => appointment.patient_id)
+                .filter((id) => id != null)
+        )
     ];
 
-    // Get the patients associated with those appointments
-    const { data: patients, error: patientsError } = patientIds.length
+    // Retrieve patient details for after-visit summaries
+    const {
+        data: appointmentPatients,
+        error: appointmentPatientsError
+    } = patientIds.length
         ? await supabase
-              .from("patients")
-              .select("id, auth_user_id, first_name, last_name, date_of_birth")
-              .in("auth_user_id", patientIds)
+            .from("patients")
+            .select("auth_user_id, first_name, last_name, date_of_birth")
+            .in("auth_user_id", patientIds)
         : { data: [], error: null };
-
-    // Calculate the counts
-    const appointmentCount = appointments?.length ?? 0;
-    const patientCount = patients?.length ?? 0;
-        
 
     return (
         <main className="p-6">
@@ -64,7 +82,7 @@ export default async function DoctorDashboard() {
                     My Patients
                 </h2>
 
-                {patientsError ? (
+                {patientError ? (
                     <p className="opacity-70">
                         Unable to load patient information.
                     </p>
@@ -106,58 +124,94 @@ export default async function DoctorDashboard() {
                     My Appointments
                 </h2>
 
-                {appointmentsError ? (
+                {appointmentError ? (
                     <p className="opacity-70">
                         Unable to load appointments.
                     </p>
                 ) : (
-                    <p>
-                        Appointments assigned to you:{" "}
-                        {appointmentCount ?? 0}
-                    </p>
+                    <>
+                        <p className="mb-3">
+                            Appointments assigned to you:{" "}
+                            {appointmentCount ?? 0}
+                        </p>
+
+                        {appointmentPatientsError && (
+                            <p className="opacity-70">
+                                Unable to load appointment patient details.
+                            </p>
+                        )}
+
+                        {appointments?.length ? (
+                            appointments.map((appointment) => {
+                                const patient = appointmentPatients?.find(
+                                    (person) =>
+                                        person.auth_user_id ===
+                                        appointment.patient_id
+                                );
+
+                                const patientName = patient
+                                    ? `${patient.first_name} ${patient.last_name}`
+                                    : "Patient information unavailable";
+
+                                const visitDate = new Date(
+                                    appointment.scheduled_start_at
+                                ).toLocaleDateString("en-US", {
+                                    timeZone: "America/Chicago"
+                                });
+
+                                const visitTime = new Date(
+                                    appointment.scheduled_start_at
+                                ).toLocaleTimeString("en-US", {
+                                    timeZone: "America/Chicago",
+                                    hour: "numeric",
+                                    minute: "2-digit"
+                                });
+
+                                return (
+                                    <div
+                                        key={appointment.id}
+                                        className="border rounded p-4 mb-3"
+                                    >
+                                        <p className="font-semibold">
+                                            Appointment #{appointment.id}
+                                        </p>
+
+                                        <p>Patient: {patientName}</p>
+
+                                        <p>Date: {visitDate}</p>
+
+                                        <p>Time: {visitTime}</p>
+
+                                        <div className="mt-3">
+                                            {patient ? (
+                                                <SummaryForm
+                                                    appointmentId={appointment.id}
+                                                    visitDetails={{
+                                                        patientName: patientName,
+                                                        dateOfBirth:
+                                                            patient.date_of_birth ?? "",
+                                                        visitDate: visitDate,
+                                                        clinician: user.email ?? ""
+                                                    }}
+                                                />
+                                            ) : (
+                                                <p className="opacity-70">
+                                                    Summary unavailable without
+                                                    patient information.
+                                                </p>
+                                            )}
+                                        </div>
+                                    </div>
+                                );
+                            })
+                        ) : (
+                            <p className="opacity-70">
+                                No appointments currently assigned.
+                            </p>
+                        )}
+                    </>
                 )}
             </section>
-            {!appointmentsError && appointments?.length ? (
-    <section className="mt-6">
-        <h2 className="mb-3 text-xl font-semibold">After Visit Summaries</h2>
-
-        <ul className="space-y-3">
-            {appointments.map((appointment) => {
-                const patient = patients?.find(
-                    (person) => person.auth_user_id === appointment.patient_id
-                );
-                const patientName = patient 
-                    ? [patient.first_name, patient.last_name].filter(Boolean).join(" ")
-                    : "";
-                const visitDate = new Date(appointment.scheduled_start_at)
-                    .toLocaleDateString("en-US", { timeZone: "America/Chicago" });
-
-                return (
-                    <li
-                        key={appointment.id}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-current/20 p-3"
-                    >
-                        <div>
-                            <p className="font-medium">{patientName || "Patient visit"}</p>
-                            <p className="text-sm opacity-75">
-                                {visitDate} | Appointment #{appointment.id}
-                            </p>
-                        </div>
-                        <SummaryForm
-                            appointmentId={appointment.id}
-                            visitDetails={{
-                                patientName,
-                                dateOfBirth: patient?.date_of_birth ?? "",
-                                visitDate,
-                                clinician: user.email ?? "",
-                            }}
-                        />
-                    </li>
-                );
-            })}
-        </ul>
-    </section>
-) : null}
-  </main>
+        </main>
     );
 }
