@@ -98,13 +98,13 @@ function updateSection(field: keyof SummaryFields, value: string) {     // used 
 }
   return (
     <>
-      <button type="button" onClick={openDialog} className="action\_button" /*Merge overwritten*/>
+      <button type="button" onClick={openDialog} className="action_button" /*Merge overwritten*/>
         Open After Visit Summary
       </button>
              <dialog
                ref={dialogRef}
                 aria-label="After visit summary"
-              className="m-auto rounded border p-4"
+              className="m-auto rounded border p-4" // reversion to rectangle modal
               >
              {summarySections.map(({ field, label }) => (
   <label className="mb-3 block" key={field}>
@@ -117,17 +117,34 @@ function updateSection(field: keyof SummaryFields, value: string) {     // used 
     />
   </label>
 ))}
-<SummaryPreview summary={summary} />
-              
-        <button type="button" onClick={closeDialog}>
-          Close dialog
-        </button>
-        <button type="button" onClick={() => saveSummary()}>
-          Save Summary
-        </button>
-        <button type="button" onClick={() => saveSummary(true)}>
-          Release to Patient
-        </button>
+<SummaryPreview
+  summary={summary}
+  footerActions={
+    <>
+      <button
+        type="button"
+        onClick={closeDialog}
+        className="rounded-md px-3 py-2 text-sm hover:underline"  // refactored buttons in avs view to proper format. 
+      >
+        Close
+      </button>
+      <button
+        type="button"
+        onClick={() => saveSummary()}
+        className="rounded-md border border-current/30 px-3 py-2 text-sm font-medium hover:opacity-75"
+      >
+        Save Summary
+      </button>
+      <button
+        type="button"
+        onClick={() => saveSummary(true)}
+        className="action_button text-sm font-medium"
+      >
+        Release to Patient
+      </button>
+    </>
+  }
+/>
       </dialog>
     </>
   );
