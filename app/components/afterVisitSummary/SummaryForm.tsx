@@ -99,9 +99,13 @@ function updateSection(field: keyof SummaryFields, value: string) {     // used 
 }
   return (
     <>
-      <button type="button" onClick={openDialog} className="action_button" /*Merge overwritten*/>
+      <UniversalDoubleClickGuard
+        action={openDialog}
+        loadingText="Loading summary..."
+        className="action_button"
+      >
         Open After Visit Summary
-      </button>
+      </UniversalDoubleClickGuard>
              <dialog
                ref={dialogRef}
                 aria-label="After visit summary"

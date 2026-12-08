@@ -5,6 +5,7 @@ import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
 import { User } from 'lucide-react'
 import Image from "next/image";
+import UniversalDoubleClickGuard from "./UniversalDoubleClickGuard";
 
 type ProfileMenuProps = {
   avatar: string | null;
@@ -80,7 +81,9 @@ export default function ProfileMenu({ avatar, email }: ProfileMenuProps) {
             )}
             <p className="text-xs">{email}</p>
           </div>
-          <button onClick={signOut} className="action_button z-3">Sign Out</button>
+          <UniversalDoubleClickGuard action={signOut} loadingText="Signing out..." className="action_button z-3">
+            Sign Out
+          </UniversalDoubleClickGuard>
         </div>
       )}
     </div>
