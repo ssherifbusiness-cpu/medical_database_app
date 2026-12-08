@@ -98,7 +98,7 @@ function updateSection(field: keyof SummaryFields, value: string) {     // used 
 }
   return (
     <>
-      <button type="button" onClick={openDialog}>
+      <button type="button" onClick={openDialog} className="action\_button" /*Merge overwritten*/>
         Open After Visit Summary
       </button>
              <dialog

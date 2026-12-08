@@ -117,6 +117,47 @@ export default async function DoctorDashboard() {
                     </p>
                 )}
             </section>
+            {!appointmentsError && appointments?.length ? (
+    <section className="mt-6">
+        <h2 className="mb-3 text-xl font-semibold">After Visit Summaries</h2>
+
+        <ul className="space-y-3">
+            {appointments.map((appointment) => {
+                const patient = patients?.find(
+                    (person) => person.auth_user_id === appointment.patient_id
+                );
+                const patientName = patient 
+                    ? [patient.first_name, patient.last_name].filter(Boolean).join(" ")
+                    : "";
+                const visitDate = new Date(appointment.scheduled_start_at)
+                    .toLocaleDateString("en-US", { timeZone: "America/Chicago" });
+
+                return (
+                    <li
+                        key={appointment.id}
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-current/20 p-3"
+                    >
+                        <div>
+                            <p className="font-medium">{patientName || "Patient visit"}</p>
+                            <p className="text-sm opacity-75">
+                                {visitDate} | Appointment #{appointment.id}
+                            </p>
+                        </div>
+                        <SummaryForm
+                            appointmentId={appointment.id}
+                            visitDetails={{
+                                patientName,
+                                dateOfBirth: patient?.date_of_birth ?? "",
+                                visitDate,
+                                clinician: user.email ?? "",
+                            }}
+                        />
+                    </li>
+                );
+            })}
+        </ul>
+    </section>
+) : null}
   </main>
     );
 }
