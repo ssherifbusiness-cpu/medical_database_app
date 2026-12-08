@@ -14,7 +14,7 @@ export const emptySummary = {
 
 export type SummaryFields = typeof emptySummary;
 
-export const summarySections = [
+export const summarySections = [    // I know this file is in camel caps unlike the others. Might fix later
   { field: "visitNotes", label: "Why you came in and what we discussed" },
   { field: "medicineChanges", label: "What changed with your medicines" },
   { field: "homeCare", label: "What to do at home" },

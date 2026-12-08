@@ -7,7 +7,8 @@ import { useRouter } from "next/navigation";
 import { siGithub, siGoogle } from 'simple-icons'
 //import console from "console";
 
-import { ClipLoader } from 'react-spinners';    // Jacob S using this. use "npm install react-spinners" in the terminal. 
+import { ClipLoader } from "react-spinners";
+import { GuardLoadingDialog, useDoubleClickGuard } from "./UniversalDoubleClickGuard";
 
 
 export default function LoginMenu() {
@@ -18,7 +19,8 @@ export default function LoginMenu() {
   const supabase = createClient()
   const [errorMessage, setErrorMessage] = useState('')
   const [signingIn, setSigningIn] = useState(false);
-  // let [loading, setLoading] = useState(true);
+  const { doubleClickGuard: guardEmailSubmit, loadingDialog, loadingText } = useDoubleClickGuard();
+  const authPending = signingIn || loadingText !== null;
 
   function renderSignInLoader() {
     if (!signingIn) return null;
@@ -31,17 +33,13 @@ export default function LoginMenu() {
     );
   }
 
-  async function doubleClickGuard(authService: Function) {
-    if (signingIn) { return; }
+  async function doubleClickGuard(authService: () => Promise<void>) {
+    if (authPending) return;
     setSigningIn(true);
-    // show loading indicator here? 
-    // setLoading(!loading); 
-    console.log('Signing in...');       // this gets logged when pressing the button. 
 
     try {
       await authService();
-    } catch (error) {
-      // not sure what to put here. Will check later
+    } catch {
       setSigningIn(false);
     }
   }
@@ -94,7 +92,7 @@ export default function LoginMenu() {
   async function signInWithGoogle() {
     setErrorMessage('')
 
-    const { error } = await supabase.auth.signInWithOAuth({   // I need to throw an error here for the doubleClickProtection
+    const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
         redirectTo: `${window.location.origin}/auth/callback`,
@@ -105,10 +103,7 @@ export default function LoginMenu() {
     if (error) throw error;                                   // add this to all authenticators 
   }
 
-  async function signInWithEmail(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
+  async function signInWithEmail(formData: FormData) {
 
     const email = formData.get('email') as string;
     const password = formData.get('password') as string;
@@ -128,10 +123,7 @@ export default function LoginMenu() {
     router.refresh();
   }
 
-  async function signUpWithEmail(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
+  async function signUpWithEmail(formData: FormData) {
 
     const email = formData.get('email') as string;
     const password = formData.get('password') as string;
@@ -150,6 +142,14 @@ export default function LoginMenu() {
     router.push('/');
     router.refresh();
   }
+  function handleEmailSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (authPending) return;
+    const formData = new FormData(event.currentTarget);
+    const signIn = isSignUp ? signUpWithEmail : signInWithEmail;
+    void guardEmailSubmit(() => signIn(formData), isSignUp ? "Creating account..." : "Signing in...");
+  }
+
   return (
     <div className="relative" ref={menuRef}>
       <button className="action_button" onClick={() => setOpen(!open)}>Login</button>
@@ -162,7 +162,7 @@ export default function LoginMenu() {
             </div>
           )}
 
-          <form onSubmit={isSignUp ? signUpWithEmail : signInWithEmail} className="flex flex-col gap-2">
+          <form onSubmit={handleEmailSubmit} className="flex flex-col gap-2">
             <div className="flex gap-2">
               <label htmlFor="email">Email:</label>
               <input id="email" type="email" name="email" placeholder="Enter an email" required />
@@ -171,13 +171,13 @@ export default function LoginMenu() {
               <label htmlFor="password">Password:</label>
               <input id="password" type="password" name="password" placeholder="Enter a password" required />
             </div>
-            <button onClick={() => setIsSignUp(false)} className="action_button w-fit" type="submit" >Login</button>
+            <button onClick={() => setIsSignUp(false)} className="action_button w-fit" type="submit" disabled={authPending}>Login</button>
           </form>
 
           <div className="flex gap-2 w-max">
           </div>
           <div className="flex gap-4 w-fit p-2">
-            <button className="w-8 h-8 bg-[var(--color-action)] flex items-center justify-center rounded-full" onClick={() => doubleClickGuard(signInWithGitHub)} disabled={signingIn}>
+            <button className="w-8 h-8 bg-[var(--color-action)] flex items-center justify-center rounded-full" onClick={() => doubleClickGuard(signInWithGitHub)} disabled={authPending} aria-label="Sign in with GitHub">
 
               <svg
                 viewBox="0 0 24 24"
@@ -187,7 +187,7 @@ export default function LoginMenu() {
                 aria-hidden="true"><path d={siGithub.path} />
               </svg>
             </button>
-            <button className="w-8 h-8 bg-[var(--color-action)] flex items-center justify-center rounded-full" onClick={() => doubleClickGuard(signInWithGoogle)} disabled={signingIn}>
+            <button className="w-8 h-8 bg-[var(--color-action)] flex items-center justify-center rounded-full" onClick={() => doubleClickGuard(signInWithGoogle)} disabled={authPending} aria-label="Sign in with Google">
               <svg
                 viewBox="0 0 24 24"
                 width="40"
@@ -201,6 +201,7 @@ export default function LoginMenu() {
         </div>
       )
       }
+      <GuardLoadingDialog dialogRef={loadingDialog} loadingText={loadingText ?? "Signing in..."} />
     </div >
   )
 }

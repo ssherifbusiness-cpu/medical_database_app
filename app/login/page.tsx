@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/utils/supabase/client'
+import UniversalDoubleClickGuard from '../components/UniversalDoubleClickGuard'
 
 export default function LoginPage() {
   const [email, setEmail] = useState<string | null>(null)
@@ -70,7 +71,7 @@ export default function LoginPage() {
         <>
           <h3>Successfully signed in!</h3>
           <p>Welcome, {email}</p>
-          <button onClick={signOut}>Sign Out</button>
+          <UniversalDoubleClickGuard action={signOut} loadingText="Signing out...">Sign Out</UniversalDoubleClickGuard>
         </>
       ) : (
         <div>

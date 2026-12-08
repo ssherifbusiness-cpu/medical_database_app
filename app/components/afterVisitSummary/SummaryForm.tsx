@@ -36,6 +36,7 @@ import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { emptySummary, summarySections, type SummaryFields } from "./summaryTemplate";
 import { createClient } from "@/utils/supabase/client";     // need to talk with the DB
+import UniversalDoubleClickGuard from "../UniversalDoubleClickGuard";
 
 const SummaryPreview = dynamic(() => import("./SummaryPreview"), {
     ssr: false,
@@ -107,13 +108,13 @@ export default function SummaryForm({ appointmentId, visitDetails }: SummaryForm
 
     return (
         <>
-            <button
-                type="button"
+            <UniversalDoubleClickGuard
+                loadingText="Loading summary..."
                 className="checkin-button"
-                onClick={openDialog}
+                action={openDialog}
             >
                 Open After Visit Summary
-            </button>
+            </UniversalDoubleClickGuard>
 
             <dialog
                 ref={dialogRef}
@@ -143,21 +144,21 @@ export default function SummaryForm({ appointmentId, visitDetails }: SummaryForm
                         Close
                     </button>
 
-                    <button
-                        type="button"
+                    <UniversalDoubleClickGuard
+                        loadingText="Saving summary..."
                         className="checkin-clear-button"
-                        onClick={() => saveSummary()}
+                        action={saveSummary}
                     >
                         Save Summary
-                    </button>
+                    </UniversalDoubleClickGuard>
 
-                    <button
-                        type="button"
+                    <UniversalDoubleClickGuard
+                        loadingText="Releasing summary..."
                         className="checkin-button"
-                        onClick={() => saveSummary(true)}
+                        action={() => saveSummary(true)}
                     >
                         Release to Patient
-                    </button>
+                    </UniversalDoubleClickGuard>
                 </div>
             </dialog>
         </>

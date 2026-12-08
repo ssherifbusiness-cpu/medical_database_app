@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
+import UniversalDoubleClickGuard from "../UniversalDoubleClickGuard";
 import { emptySummary, type SummaryFields } from "./summaryTemplate";       // patient version of SummaryPreview
 
 const SummaryPreview = dynamic(() => import("./SummaryPreview"), { ssr: false });
@@ -32,9 +33,9 @@ export default function PatientSummary() {
 
   return (
     <>
-      <button type="button" onClick={openSummaries}>
+      <UniversalDoubleClickGuard action={openSummaries} loadingText="Loading summaries...">
         View After Visit Summaries
-      </button>
+      </UniversalDoubleClickGuard>
 
       <dialog
         ref={dialog}
