@@ -31,16 +31,21 @@ export async function POST(request: Request) {
     )
   }
 
-  const { email, password, role } = await request.json()
+  const { email, password, role, first_name, last_name } = await request.json()
   // TODO:: Add some testing of email, pw, and role feilds
 
   const admin = createAdminClient()
   const { data, error } = await admin.auth.admin.createUser({
     email: email.trim(),
     password,
+    email_confirm: true,
     app_metadata: {
       role,
     },
+    user_metadata: {
+      first_name,
+      last_name,
+    }
   })
 
   if (error) {

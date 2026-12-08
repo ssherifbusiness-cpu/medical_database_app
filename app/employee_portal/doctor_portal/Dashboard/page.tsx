@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
+import SummaryForm from '@/app/components/afterVisitSummary/SummaryForm';   // Jacob Slinde's
 
 export default async function DoctorDashboard() {
     const supabase = await createClient();
@@ -20,28 +21,32 @@ export default async function DoctorDashboard() {
         redirect("/");
     }
 
-    // Count appointments assigned to the logged-in doctor
-    const { count: appointmentCount, error: appointmentError } =
-        await supabase
-            .from("appointments")
-            .select("id", {
-                count: "exact",
-                head: true
-            })
-            .eq("attending_employee_id", user.id);
+    // Get appointments assigned to this doctor
+    const { data: appointments, error: appointmentsError } = await supabase
+        .from("appointments")
+        .select("id, patient_id, scheduled_start_at")
+        .eq("attending_employee_id", user.id)
+        .order("scheduled_start_at", { ascending: true });
 
-    // Retrieve a preview of the doctor's assigned patients
-    const {
-        data: patients,
-        count: patientCount,
-        error: patientError
-    } = await supabase
-        .from("patients")
-        .select("id, first_name, last_name", {
-            count: "exact"
-        })
-        .order("last_name", { ascending: true })
-        .limit(5);
+    // Get the patient IDs from those appointments
+    const patientIds = [
+        ...new Set(
+            (appointments ?? []).map((appointment) => appointment.patient_id)
+        ),
+    ];
+
+    // Get the patients associated with those appointments
+    const { data: patients, error: patientsError } = patientIds.length
+        ? await supabase
+              .from("patients")
+              .select("id, auth_user_id, first_name, last_name, date_of_birth")
+              .in("auth_user_id", patientIds)
+        : { data: [], error: null };
+
+    // Calculate the counts
+    const appointmentCount = appointments?.length ?? 0;
+    const patientCount = patients?.length ?? 0;
+        
 
     return (
         <main className="p-6">
@@ -59,7 +64,7 @@ export default async function DoctorDashboard() {
                     My Patients
                 </h2>
 
-                {patientError ? (
+                {patientsError ? (
                     <p className="opacity-70">
                         Unable to load patient information.
                     </p>
@@ -101,7 +106,7 @@ export default async function DoctorDashboard() {
                     My Appointments
                 </h2>
 
-                {appointmentError ? (
+                {appointmentsError ? (
                     <p className="opacity-70">
                         Unable to load appointments.
                     </p>
@@ -112,6 +117,6 @@ export default async function DoctorDashboard() {
                     </p>
                 )}
             </section>
-        </main>
+  </main>
     );
 }
