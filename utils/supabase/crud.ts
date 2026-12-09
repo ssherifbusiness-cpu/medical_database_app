@@ -31,17 +31,15 @@ export async function getMostRecentPatient() {
 // Create a patient
 export async function createPatient(
     firstName: string,
-    lastName: string,
-    medications: string
+    lastName: string
 ) {
     const supabase = await createClient();
 
     const { data, error } = await supabase
         .from("patients")
         .insert({
-            firstName,
-            lastName,
-            medications,
+            first_name: firstName,
+            last_name: lastName,
         })
         .select()
         .single();
@@ -53,9 +51,9 @@ export async function createPatient(
 export async function updatePatient(
     id: number,
     updates: {
-        firstName?: string;
-        lastName?: string;
-        medications?: string;
+        first_name?: string;
+        last_name?: string;
+        date_of_birth?: string | null;
     }
 ) {
     const supabase = await createClient();
