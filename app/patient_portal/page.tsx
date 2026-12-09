@@ -36,25 +36,33 @@ function capitalize(text: string) {
     return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-function describe(appointment: Appointment) {
-    const status = appointment.status === "checked_in" ? "Checked in" : capitalize(appointment.status);
-    const room = appointment.location_room ? `Room ${appointment.location_room}` : "";
-
-    return [capitalize(appointment.appointment_type || "General"), `${appointment.duration_minutes} minutes`, room, status]
-        .filter(Boolean)
-        .join(", ");
+function VisitDetails({ visit }: { visit: Appointment }) {
+    return (
+        <>
+            <div className="checkin-appointment-header">
+                <strong>{formatDate(visit.scheduled_start_at)}</strong>
+                <span className={`checkin-status ${visit.status === "checked_in" ? "status-checked-in" : "status-scheduled"}`}>
+                    {visit.status === "checked_in" ? "Checked In" : capitalize(visit.status)}
+                </span>
+            </div>
+            <p>{capitalize(visit.appointment_type || "General")} Appointment</p>
+            <p>Room: {visit.location_room || "Not assigned"}</p>
+            <p>Duration: {visit.duration_minutes} minutes</p>
+        </>
+    );
 }
 
-function VisitList({ items }: { items: Appointment[] }) {
+function VisitList({ items, empty }: { items: Appointment[]; empty: string }) {
+    if (items.length === 0) return <p>{empty}</p>;
+
     return (
-        <ul className={styles.list}>
-            {items.map((appointment) => (
-                <li className={styles.item} key={appointment.id}>
-                    <div>{formatDate(appointment.scheduled_start_at)}</div>
-                    <p className={styles.mutedText}>{describe(appointment)}</p>
-                </li>
+        <div className={styles.list}>
+            {items.map((visit) => (
+                <div className={styles.entry} key={visit.id}>
+                    <VisitDetails visit={visit} />
+                </div>
             ))}
-        </ul>
+        </div>
     );
 }
 
@@ -103,91 +111,78 @@ export default function PatientPortal() {
     const earlier = appointments.filter((a) => !isUpcoming(a));
 
     return (                                                                                    // Jacob S needs this as a locator.
-        <div ref={containerRef} className={styles.container} data-theme={theme}>
-            <div className={styles.content}>
-                <main className={`${styles.main} ${styles.column}`}>
-                    <header className={styles.header}>
-                        <h1 className={styles.title}>
-                            {!data ? "Your visits" : next
-                                ? `Your next visit is ${formatDate(next.scheduled_start_at)}.`
-                                : "You have no upcoming visits."}
-                        </h1>
-                        <button type="button" onClick={handleToggleTheme} className={styles.themeBtn}>
-                            Toggle Theme
-                        </button>
-                    </header>
+        <div ref={containerRef} className={`checkin-full ${styles.page}`} data-theme={theme}>
+            <div className={`checkin-header ${styles.top}`}>
+                <h1>{patient?.first_name ? `Welcome, ${patient.first_name}` : "Patient Portal"}</h1>
+                <div className={styles.actions}>
+                    <PatientSummary />
+                    <button type="button" onClick={handleToggleTheme} className="checkin-clear-button">
+                        Toggle Theme
+                    </button>
+                </div>
+            </div>
 
-                    {error && <p role="alert">{error}</p>}
+            {error && <p role="alert">{error}</p>}
 
-                    {loading && (
-                        <div className="loading-track" role="status" aria-label="Loading portal data">
-                            <div className="loading-bar" />
-                        </div>
-                    )}
+            {loading && (
+                <div className="loading-track" role="status" aria-label="Loading portal data">
+                    <div className="loading-bar" />
+                </div>
+            )}
 
-                    {data && (
-                        <>
-                            {next && <p>{describe(next)}</p>}
-
-                            {later.length > 0 && (
-                                <section className={styles.section}>
-                                    <h2 className={styles.cardTitle}>After that</h2>
-                                    <VisitList items={later} />
-                                </section>
-                            )}
-
-                            <section className={styles.section}>
-                                <h2 className={styles.cardTitle}>Medications</h2>
-                                {data.medications.length === 0 && (
-                                    <p className={styles.mutedText}>No medications on file.</p>
-                                )}
-                                <ul className={styles.list}>
-                                    {data.medications.map((medication) => (
-                                        <li className={styles.item} key={medication.id}>
-                                            <div>
-                                                {[medication.name, medication.dosage].filter(Boolean).join(", ")}
-                                                {medication.status && medication.status.toLowerCase() !== "active"
-                                                    ? ` (${medication.status})`
-                                                    : ""}
-                                            </div>
-                                            <p className={styles.mutedText}>
-                                                {capitalize([medication.route, medication.frequency].filter(Boolean).join(", "))}
-                                            </p>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </section>
-
-                            <section className={styles.section}>
-                                <h2 className={styles.cardTitle}>Past and other visits</h2>
-                                {earlier.length > 0
-                                    ? <VisitList items={earlier} />
-                                    : <p className={styles.mutedText}>None yet.</p>}
-                            </section>
-                        </>
-                    )}
-
-                    <section className={styles.section}>
-                        <PatientSummary />
+            {data && (
+                <div className={styles.list}>
+                    <section className="checkin-box">
+                        <h2>Next Visit</h2>
+                        {next ? <VisitDetails visit={next} /> : <p>No upcoming visits scheduled.</p>}
                     </section>
 
-                    {patient && (
-                        <section className={styles.section}>
-                            <h2 className={styles.cardTitle}>Your details</h2>
-                            {patient.date_of_birth && (
-                                <p>Born {new Date(patient.date_of_birth).toLocaleDateString("en-US", { timeZone: "UTC" })}</p>
+                    <div className="checkin-layout">
+                        <div className={styles.list}>
+                            {later.length > 0 && (
+                                <section className="checkin-box">
+                                    <h2>Later Visits</h2>
+                                    <VisitList items={later} empty="" />
+                                </section>
                             )}
-                            {patient.height_in != null && <p>Height: {patient.height_in} in</p>}
-                            {patient.weight_lb != null && <p>Weight: {patient.weight_lb} lb</p>}
-                            <p className={styles.mutedText}>
-                                {patient.measurements_updated_at
-                                    ? `Last measured ${formatDate(patient.measurements_updated_at)}`
-                                    : "Height and weight have not been recorded yet."}
-                            </p>
-                        </section>
-                    )}
-                </main>
-            </div>
+                            <section className="checkin-box">
+                                <h2>Past Appointments</h2>
+                                <VisitList items={earlier} empty="No past appointments." />
+                            </section>
+                        </div>
+
+                        <div className={styles.list}>
+                            <section className="checkin-box">
+                                <h2>Medications</h2>
+                                {data.medications.length === 0 && <p>No medications on file.</p>}
+                                <div className={styles.list}>
+                                    {data.medications.map((medication) => (
+                                        <div className={styles.entry} key={medication.id}>
+                                            <strong>{medication.name}</strong>
+                                            <p>{[medication.dosage, medication.route, medication.frequency].filter(Boolean).join(", ")}</p>
+                                            {medication.status && <p>Status: {capitalize(medication.status)}</p>}
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+
+                            {patient && (
+                                <section className="checkin-box">
+                                    <h2>Your Details</h2>
+                                    <p>Date of birth: {patient.date_of_birth
+                                        ? new Date(patient.date_of_birth).toLocaleDateString("en-US", { timeZone: "UTC" })
+                                        : "Not provided"}</p>
+                                    <p>Height: {patient.height_in != null ? `${patient.height_in} in` : "Not recorded yet"}</p>
+                                    <p>Weight: {patient.weight_lb != null ? `${patient.weight_lb} lb` : "Not recorded yet"}</p>
+                                    {patient.measurements_updated_at && (
+                                        <p>Last measured: {formatDate(patient.measurements_updated_at)}</p>
+                                    )}
+                                </section>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

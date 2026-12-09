@@ -1,76 +1,66 @@
-.container {
-  --header-h: 64px;
-  --bg: #eef3f4;
-  --surface: #ffffff;
-  --ink: #12292e;
-  --muted: #5a7176;
-  --line: #d5e0e2;
-  --brand: #0f6b73;
-  --brand-ink: #ffffff;
-  --tint: #dcefef;
-  --ok: #2f7d4f;
-  --warn: #b4580a;
-  --bad: #b42335;
-
+/* Uses the app's global colors; these only let Toggle Theme switch them */
+.page {
   color-scheme: light;
-  min-height: calc(100vh - var(--header-h));
-  background: var(--bg);
-  color: var(--ink);
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  flex: 1 1 auto;
-  box-sizing: border-box;
+  background: var(--background);
 }
 
 @media (prefers-color-scheme: dark) {
-  .container:not([data-theme="light"]) {
-    --bg: #0d1b1e;
-    --surface: #142428;
-    --ink: #e6f0f1;
-    --muted: #93aaae;
-    --line: #264046;
-    --brand: #4fc3c9;
-    --brand-ink: #06292c;
-    --tint: #17393d;
-    --ok: #6cc58d;
-    --warn: #f0a35e;
-    --bad: #ff8b98;
+  .page {
     color-scheme: dark;
   }
 }
 
-.container[data-theme="dark"] {
-  --bg: #0d1b1e;
-  --surface: #142428;
-  --ink: #e6f0f1;
-  --muted: #93aaae;
-  --line: #264046;
-  --brand: #4fc3c9;
-  --brand-ink: #06292c;
-  --tint: #17393d;
-  --ok: #6cc58d;
-  --warn: #f0a35e;
-  --bad: #ff8b98;
+.page[data-theme="light"] {
+  --background: #f0f6ff;
+  --background-offset: #E2ECFA;
+  --foreground: #1e293b;
+  --color-action: #512884;
+  --color-action-darker: #3d1e63;
+  color-scheme: light;
+}
+
+.page[data-theme="dark"] {
+  --background: #0a0a0a;
+  --background-offset: #1c1c1c;
+  --foreground: #ededed;
+  --color-action: #a77bdf;
+  --color-action-darker: #7041a6;
   color-scheme: dark;
 }
 
-.sidebar {
-  flex: 0 0 260px;
-  background: var(--surface);
-  border-right: 1px solid var(--line);
-  padding: 28px 20px;
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  position: sticky;
-  top: var(--header-h);
-  align-self: flex-start;
-  height: calc(100vh - var(--header-h));
-  overflow-y: auto;
+  gap: 20px;
+  min-width: 0;
+}
+
+.entry {
+  padding: 14px;
+  background: var(--background);
+  border: 1px solid gray;
+  border-radius: 7px;
+}
+
+/* Sidebar patient profile */
+.sidebarContent {
+  --muted: color-mix(in srgb, var(--foreground) 80%, var(--background-offset));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .profile {
@@ -84,8 +74,8 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: var(--brand);
-  color: var(--brand-ink);
+  background: var(--color-action);
+  color: var(--background);
   display: grid;
   place-items: center;
   font-weight: 700;
@@ -103,235 +93,4 @@
   color: var(--muted);
   font-size: 13px;
   margin: 0;
-}
-
-.nav {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.navLink {
-  display: block;
-  padding: 8px 12px;
-  border-radius: 8px;
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 15px;
-}
-
-.navLink:hover {
-  background: var(--tint);
-}
-
-.navLink:focus-visible,
-.themeBtn:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-
-.meds {
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
-}
-
-.medsTitle {
-  font-size: 15px;
-  font-weight: 600;
-  margin: 0 0 12px 0;
-}
-
-.medList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.medItem {
-  display: flex;
-  flex-direction: column;
-}
-
-.medName {
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.content {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.main {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 32px 24px;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 24px;
-}
-
-.title {
-  font-size: 28px;
-  font-weight: 700;
-  margin: 0 0 4px 0;
-  line-height: 1.2;
-}
-
-.subtitle {
-  color: var(--muted);
-  margin: 0;
-}
-
-.themeBtn {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.vitalsBar {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  margin-bottom: 20px;
-  overflow: hidden;
-}
-
-.vitalItem {
-  padding: 16px 18px;
-  border-right: 1px solid var(--line);
-}
-
-.vitalItem:last-child {
-  border-right: none;
-}
-
-.vitalLabel {
-  color: var(--muted);
-  display: block;
-  font-size: 13px;
-  margin-bottom: 4px;
-}
-
-.vitalValue {
-  font-size: 24px;
-  font-weight: 700;
-}
-
-.vitalUnit {
-  font-style: normal;
-  font-size: 13px;
-  color: var(--muted);
-  margin-left: 4px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 20px;
-}
-
-.cardTitle {
-  font-size: 18px;
-  font-weight: 600;
-  margin: 0 0 12px 0;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-}
-
-.row:first-of-type {
-  border-top: none;
-  padding-top: 0;
-}
-
-.mutedText {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 0;
-}
-
-.tag {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 2px 10px;
-  border-radius: 99px;
-  background: var(--tint);
-  margin-right: 8px;
-}
-
-.tagOk {
-  color: var(--ok);
-}
-
-.tagWarn {
-  color: var(--warn);
-}
-
-.tagBad {
-  color: var(--bad);
-}
-
-/* Shared sidebar patient profile and medication styling */
-
-.sidebarContent {
-  --brand: var(--color-action);
-  --brand-ink: var(--background);
-  --muted: color-mix(
-    in srgb,
-    var(--foreground) 80%,
-    var(--background-offset)
-  );
-  --line: rgba(128, 128, 128, 0.3);
-
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-/* Single column patient dashboard */
-.column {
-  max-width: 640px;
-}
-
-.section {
-  margin-top: 32px;
-}
-
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.item {
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
 }
