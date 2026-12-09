@@ -28,33 +28,33 @@
 
 @media (prefers-color-scheme: dark) {
   .container:not([data-theme="light"]) {
-    --bg: #0d1b1e;
-    --surface: #142428;
-    --ink: #e6f0f1;
-    --muted: #93aaae;
-    --line: #264046;
-    --brand: #4fc3c9;
-    --brand-ink: #06292c;
-    --tint: #17393d;
-    --ok: #6cc58d;
-    --warn: #f0a35e;
-    --bad: #ff8b98;
+    --bg: var(--background);
+    --surface: var(--background-offset);
+    --ink: var(--foreground);
+    --muted: var(--foreground-muted);
+    --line: var(--line-dark);
+    --brand: var(--color-action);
+    --brand-ink: var(--color-action-ink);
+    --tint: var(--color-tint);
+    --ok: var(--color-ok);
+    --warn: var(--color-warn);
+    --bad: var(--color-bad);
     color-scheme: dark;
   }
 }
 
 .container[data-theme="dark"] {
-  --bg: #0d1b1e;
-  --surface: #142428;
-  --ink: #e6f0f1;
-  --muted: #93aaae;
-  --line: #264046;
-  --brand: #4fc3c9;
-  --brand-ink: #06292c;
-  --tint: #17393d;
-  --ok: #6cc58d;
-  --warn: #f0a35e;
-  --bad: #ff8b98;
+  --bg: var(--background);
+  --surface: var(--background-offset);
+  --ink: var(--foreground);
+  --muted: var(--foreground-muted);
+  --line: var(--line-dark);
+  --brand: var(--color-action);
+  --brand-ink: var(--color-action-ink);
+  --tint: var(--color-tint);
+  --ok: var(--color-ok);
+  --warn: var(--color-warn);
+  --bad: var(--color-bad);
   color-scheme: dark;
 }
 
