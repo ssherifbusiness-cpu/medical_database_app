@@ -30,7 +30,7 @@ export default async function Dashboard() {
 
 
   return (
-    <div className="flex gap-2 overflow-x-auto">
+    <div className="flex gap-2 overflow-x-scroll">
       <div className="gap-2 box shrink-0">
         <h1>Total Users:</h1>
         <p>

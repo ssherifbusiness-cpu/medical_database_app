@@ -5,6 +5,8 @@ export default defineConfig({
   plugins: [tsconfigPaths()],
   test: {
     environment: "node",
-    // Mocked unit tests do not require live database credentials.
+    // Tells vitest to load this file before anything else
+    // Which we need to have enviroment vars properly loaded
+    setupFiles: ["./utils/supabase/setuptests.ts"],
   },
 });

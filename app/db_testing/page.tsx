@@ -1,18 +1,36 @@
-﻿// This page was originally used to test the database
-// connection by retrieving the most recently created patient.
+﻿// This page returns the most recently created patient's info. Definitely has to be changed in the future but for now it's fine
+import {
+    getMostRecentPatient,
+    createPatient,
+    updatePatient,
+    deletePatient,
+} from "@/utils/supabase/crud";
 
-// Live patient queries have been disabled to prevent
-// exposing patient information or creating unintended records.
+// Tests database connection by reading the most recent patient. If no patient exists, we insert Anna Adler. 
+export default async function CrudTestPage() {
+    let patient = await getMostRecentPatient();
 
-export default function DatabaseTestPage() {
+    if (!patient.data) {
+        const created = await createPatient(
+            "Anna",
+            "Adler",
+            "Aspirin"
+        );
+
+        patient = created;
+    }
+
     return (
         <main>
             <h1>Supabase Database Test</h1>
 
-            <p>
-                Live database testing is disabled on this page.
-                Database testing should use a separate test environment.
-            </p>
+            <section>
+                <h2>Most recently created patient:</h2>
+
+                <pre>
+                    {JSON.stringify(patient, null, 2)}
+                </pre>
+            </section>
         </main>
     );
 }
