@@ -101,7 +101,6 @@ export async function getPatientAppointments(
     return data ?? [];
 }
 
-// Complete patient check-in
 export async function checkInPatient(
     appointmentId: number,
     patientAuthId: string
@@ -110,27 +109,16 @@ export async function checkInPatient(
 
     const { data, error } = await supabase
         .from("appointments")
-        .update({
-            status: "checked_in",
-            updated_at: new Date().toISOString()
-        })
+        .update({ status: "checked_in" })
         .eq("id", appointmentId)
         .eq("patient_id", patientAuthId)
         .eq("status", "scheduled")
-        .select("id")
-        .maybeSingle();
+        .select("id");
 
     if (error) {
-        console.error(error);
-        throw new Error("Unable to check in patient.");
+        console.log(error.message);
+        return false;
     }
 
-    if (!data) {
-        throw new Error(
-            "Appointment is unavailable or already checked in."
-        );
-    }
-
-    revalidatePath("/employee_portal/receptionist_portal");
-    return { success: true };
+    return data.length > 0;
 }
