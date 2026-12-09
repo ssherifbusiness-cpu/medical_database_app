@@ -1,6 +1,6 @@
 // import { useState, useEffect, useRef } from "react"
 // import { createClient } from "@/utils/supabase/client";
-// import { useRouter } from "next/navigation";            // actual form to pop up stored here. This is the client component. 
+// import { useRouter } from "next/navigation";            // actual form to pop up stored here. This is the client component.
 
 
 // <dialog id="dialog">
@@ -29,16 +29,19 @@
 // closeButton.addEventListener("click", () => {
 //   dialog.close();
 // });
+
 'use client'
 
-import { useRef, useState} from "react";
+import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { emptySummary, summarySections, type SummaryFields } from "./summaryTemplate";
 import { createClient } from "@/utils/supabase/client";     // need to talk with the DB
+import UniversalDoubleClickGuard from "../UniversalDoubleClickGuard";
 
 const SummaryPreview = dynamic(() => import("./SummaryPreview"), {
-  ssr: false,
+    ssr: false,
 });
+
 type SummaryFormProps = {
     appointmentId: number;
     visitDetails: Pick<SummaryFields, "patientName" | "dateOfBirth" | "visitDate" | "clinician">;
@@ -48,87 +51,116 @@ export default function SummaryForm({ appointmentId, visitDetails }: SummaryForm
     const dialogRef = useRef<HTMLDialogElement>(null);
     const [summary, setSummary] = useState(emptySummary);
 
-function updateSection(field: keyof SummaryFields, value: string) {     // used here
-  setSummary((previous) => ({ ...previous, [field]: value }));
-}
-  async function openDialog() {     // opendDialog updated for supabase. 
-  const supabase = createClient();
+    function updateSection(field: keyof SummaryFields, value: string) {     // used here
+        setSummary((previous) => ({ ...previous, [field]: value }));
+    }
 
-  const { data, error } = await supabase
-    .from("after_visit_summaries")
-    .select("fields")
-    .eq("appointment_id", appointmentId)
-    .maybeSingle();
+    async function openDialog() {     // opendDialog updated for supabase.
+        const supabase = createClient();
 
-  if (error) {
-    alert("Could not load the summary.");
-    return;
-  }
+        const { data, error } = await supabase
+            .from("after_visit_summaries")
+            .select("fields")
+            .eq("appointment_id", appointmentId)
+            .maybeSingle();
 
-  setSummary({ ...emptySummary, ...(data?.fields ?? {}), ...visitDetails }); 
-  dialogRef.current?.showModal();
-}
+        if (error) {
+            alert("Could not load the summary.");
+            return;
+        }
 
-  function closeDialog() {
-    dialogRef.current?.close();
-  }
+        setSummary({
+            ...emptySummary,
+            ...(data?.fields ?? {}),
+            ...visitDetails
+        });
 
-  async function saveSummary(release = false) {
-  const supabase = createClient();
+        dialogRef.current?.showModal();
+    }
 
-  const { error } = await supabase
-    .from("after_visit_summaries")
-    .upsert(
-      {
-        appointment_id: appointmentId,
-        fields: summary,
-        ...(release ? { released_fields: summary } : {}),
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: "appointment_id" }
-    );
+    function closeDialog() {
+        dialogRef.current?.close();
+    }
 
-  if (error) {
-    console.error("Summary save failed", error.code, error.message);
-    alert("Could not save the summary.");
-    return;
-  }
+    async function saveSummary(release = false) {
+        const supabase = createClient();
 
-  alert("Summary saved.");
-}
-  return (
-    <>
-      <button type="button" onClick={openDialog}>
-        Open After Visit Summary
-      </button>
-             <dialog
-               ref={dialogRef}
+        const { error } = await supabase
+            .from("after_visit_summaries")
+            .upsert(
+                {
+                    appointment_id: appointmentId,
+                    fields: summary,
+                    ...(release ? { released_fields: summary } : {}),
+                    updated_at: new Date().toISOString(),
+                },
+                { onConflict: "appointment_id" }
+            );
+
+        if (error) {
+            console.error("Summary save failed", error.code, error.message);
+            alert("Could not save the summary.");
+            return;
+        }
+
+        alert("Summary saved.");
+    }
+
+    return (
+        <>
+            <UniversalDoubleClickGuard
+                loadingText="Loading summary..."
+                className="checkin-button"
+                action={openDialog}
+            >
+                Open After Visit Summary
+            </UniversalDoubleClickGuard>
+
+            <dialog
+                ref={dialogRef}
                 aria-label="After visit summary"
-              className="m-auto rounded border p-4"
-              >
-             {summarySections.map(({ field, label }) => (
-  <label className="mb-3 block" key={field}>
-    {label}
-    <textarea
-      className="block w-full rounded border p-2"
-      rows={2}
-      value={summary[field]}
-      onChange={(event) => updateSection(field, event.target.value)}
-    />
-  </label>
-))}
-<SummaryPreview summary={summary} />
-              
-        <button type="button" onClick={closeDialog}>
-          Close dialog
-        </button>
-        <button type="button" onClick={() => saveSummary()}>
-          Save Summary
-        </button>
-        <button type="button" onClick={() => saveSummary(true)}>
-          Release to Patient
-        </button>
-      </dialog>
-    </>
-  );
+                className="m-auto rounded border p-4"
+            >
+                {summarySections.map(({ field, label }) => (
+                    <label className="mb-3 block" key={field}>
+                        {label}
+                        <textarea
+                            className="block w-full rounded border p-2"
+                            rows={2}
+                            value={summary[field]}
+                            onChange={(event) => updateSection(field, event.target.value)}
+                        />
+                    </label>
+                ))}
+
+                <SummaryPreview summary={summary} />
+
+                <div className="checkin-buttons mt-3 flex-wrap">
+                    <button
+                        type="button"
+                        className="checkin-clear-button"
+                        onClick={closeDialog}
+                    >
+                        Close
+                    </button>
+
+                    <UniversalDoubleClickGuard
+                        loadingText="Saving summary..."
+                        className="checkin-clear-button"
+                        action={saveSummary}
+                    >
+                        Save Summary
+                    </UniversalDoubleClickGuard>
+
+                    <UniversalDoubleClickGuard
+                        loadingText="Releasing summary..."
+                        className="checkin-button"
+                        action={() => saveSummary(true)}
+                    >
+                        Release to Patient
+                    </UniversalDoubleClickGuard>
+                </div>
+            </dialog>
+        </>
+    );
 }

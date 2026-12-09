@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     )
   }
 
-  const { email, password, role } = await request.json()
+  const { email, password, role, first_name, last_name } = await request.json()
   // TODO:: Add some testing of email, pw, and role feilds
 
   const admin = createAdminClient()
@@ -42,6 +42,10 @@ export async function POST(request: Request) {
     app_metadata: {
       role,
     },
+    user_metadata: {
+      first_name,
+      last_name,
+    }
   })
 
   if (error) {
