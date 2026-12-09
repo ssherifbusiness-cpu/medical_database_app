@@ -44,7 +44,10 @@ export async function searchPatients(
             auth_user_id,
             first_name,
             last_name,
-            date_of_birth
+            date_of_birth,
+            height_in,
+            weight_lb,
+            measurements_updated_at
         `);
 
     if (firstName) {
@@ -121,4 +124,38 @@ export async function checkInPatient(
     }
 
     return data.length > 0;
+}
+
+export async function savePatientMeasurements(
+    patientId: number,
+    heightIn: number | null,
+    weightLb: number | null
+) {
+    const supabase = await getReceptionistClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    const invalid = (value: number | null, min: number, max: number) =>
+        value !== null && (!Number.isFinite(value) || value < min || value > max);
+
+    if (!user || (heightIn === null && weightLb === null)
+        || invalid(heightIn, 12, 108) || invalid(weightLb, 1, 1500)) {
+        throw new Error("Unable to save measurements.");
+    }
+
+    const { data, error } = await supabase
+        .from("patients")
+        .update({
+            ...(heightIn !== null ? { height_in: heightIn } : {}),
+            ...(weightLb !== null ? { weight_lb: weightLb } : {}),
+            measurements_updated_at: new Date().toISOString(),
+            measurements_updated_by: user.id
+        })
+        .eq("id", patientId)
+        .select("id")
+        .maybeSingle();
+
+    if (error || !data) {
+        console.error(error);
+        throw new Error("Unable to save measurements.");
+    }
 }

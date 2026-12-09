@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { searchPatients, getPatientAppointments, checkInPatient } from "./actions";
+import { searchPatients, getPatientAppointments, checkInPatient, savePatientMeasurements } from "./actions";
 
 type Patient = {
     id: number;
@@ -9,6 +9,9 @@ type Patient = {
     first_name: string;
     last_name: string;
     date_of_birth: string | null;
+    height_in: number | null;
+    weight_lb: number | null;
+    measurements_updated_at: string | null;
 };
 
 type Appointment = {
@@ -40,10 +43,16 @@ export default function PatientCheckIn() {
     const [checkingIn, setCheckingIn] = useState(false);
     const [searched, setSearched] = useState(false);
     const [success, setSuccess] = useState("");
+    const [heightIn, setHeightIn] = useState("");
+    const [weightLb, setWeightLb] = useState("");
+    const [warning, setWarning] = useState("");
 
     const busy = searching || loadingAppointments || checkingIn;
 
     function resetSelection() {
+        setHeightIn("");
+        setWeightLb("");
+        setWarning("");
         setSelectedPatient(null);
         setSelectedAppointment(null);
         setAppointments([]);
@@ -101,6 +110,7 @@ export default function PatientCheckIn() {
         if (selectedAppointment.status !== "scheduled") return;
 
         setCheckingIn(true);
+        setWarning("");
         setSuccess("");
 
         try {
@@ -111,6 +121,28 @@ export default function PatientCheckIn() {
 
             if (result) {
                 setSuccess("Patient successfully checked in!");
+
+                if (heightIn || weightLb) {
+                    const height = heightIn ? Number(heightIn) : null;
+                    const weight = weightLb ? Number(weightLb) : null;
+
+                    try {
+                        await savePatientMeasurements(selectedPatient.id, height, weight);
+                        const updated = {
+                            ...selectedPatient,
+                            height_in: height ?? selectedPatient.height_in,
+                            weight_lb: weight ?? selectedPatient.weight_lb,
+                            measurements_updated_at: new Date().toISOString()
+                        };
+                        setSelectedPatient(updated);
+                        setPatients((list) => list.map((item) => item.id === updated.id ? updated : item));
+                    } catch (error) {
+                        console.error(error);
+                        setWarning("Check-in complete, but measurements could not be saved.");
+                    }
+                }
+                setHeightIn("");
+                setWeightLb("");
                 setSelectedAppointment(null);
                 setIdentityVerified(false);
                 setAppointmentVerified(false);
@@ -154,6 +186,12 @@ export default function PatientCheckIn() {
                 <h1>Patient Check-In</h1>
                 <p>Search for the patient and check them in.</p>
             </div>
+
+            {warning && (
+                <div className="checkin-empty" role="alert">
+                    {warning}
+                </div>
+            )}
 
             {success && (
                 <div className="checkin-success" role="status">
@@ -351,6 +389,22 @@ export default function PatientCheckIn() {
                     {selectedAppointment && (
                         <div className="checkin-verification">
                             <h3>Check-In Verification</h3>
+
+                            <div className="checkin-fields">
+                                <label htmlFor="heightIn">Height (in)</label>
+                                <input id="heightIn" type="number" step="0.1" value={heightIn} disabled={busy}
+                                    onChange={(e) => setHeightIn(e.target.value)} />
+                            </div>
+                            <div className="checkin-fields">
+                                <label htmlFor="weightLb">Weight (lb)</label>
+                                <input id="weightLb" type="number" step="0.1" value={weightLb} disabled={busy}
+                                    onChange={(e) => setWeightLb(e.target.value)} />
+                            </div>
+                            {selectedPatient?.measurements_updated_at && (
+                                <p className="checkin-empty">
+                                    Last recorded: {selectedPatient.height_in ?? "-"} in, {selectedPatient.weight_lb ?? "-"} lb ({formatDate(selectedPatient.measurements_updated_at)})
+                                </p>
+                            )}
 
                             <label>
                                 <input
