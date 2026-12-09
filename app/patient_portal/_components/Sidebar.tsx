@@ -1,4 +1,5 @@
 import styles from "../PatientPortal.module.css";
+import PortalSidebar from "@/app/components/PortalSidebar";
 
 interface Medication {
   id: number;
@@ -24,14 +25,24 @@ export default function Sidebar({
     .join("");
 
   return (
-    <div className="bg-[#0d1b1e] h-screen">
-      <aside className={styles.sidebar} aria-label="Patient profile">
+    <PortalSidebar
+      title="Patient Portal"
+      links={[
+        {
+          label: "Dashboard",
+          href: "/patient_portal",
+        },
+      ]}
+    >
+      <div className={styles.sidebarContent}>
         <div className={styles.profile}>
           <div className={styles.avatar} aria-hidden="true">
             {initials || "?"}
           </div>
           <div>
-            <div className={styles.profileName}>{name || "Your name"}</div>
+            <div className={styles.profileName}>
+              {name || "Your name"}
+            </div>
             <p className={styles.profileMeta}>
               {mrn ? `MRN ${mrn}` : "Patient"}
             </p>
@@ -44,7 +55,9 @@ export default function Sidebar({
             <ul className={styles.medList}>
               {medications.map((med) => (
                 <li key={med.id} className={styles.medItem}>
-                  <span className={styles.medName}>{med.name}</span>
+                  <span className={styles.medName}>
+                    {med.name}
+                  </span>
                   <span className={styles.profileMeta}>
                     {med.dosage} · {med.frequency}
                   </span>
@@ -52,10 +65,12 @@ export default function Sidebar({
               ))}
             </ul>
           ) : (
-            <p className={styles.profileMeta}>No medications on file.</p>
+            <p className={styles.profileMeta}>
+              No medications on file.
+            </p>
           )}
         </section>
-      </aside>
-    </div>
+      </div>
+    </PortalSidebar>
   );
 }
