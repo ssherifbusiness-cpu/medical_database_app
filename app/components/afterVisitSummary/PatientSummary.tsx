@@ -33,7 +33,7 @@ export default function PatientSummary() {
 
   return (
     <>
-      <UniversalDoubleClickGuard action={openSummaries} loadingText="Loading summaries...">
+      <UniversalDoubleClickGuard className="checkin-clear-button" action={openSummaries} loadingText="Loading summaries...">
         View After Visit Summaries
       </UniversalDoubleClickGuard>
 
