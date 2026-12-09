@@ -683,6 +683,10 @@ const css = `
   font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
   line-height: 1.7;
   padding: 2.5rem 1.25rem 4rem;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 100vh;
+  box-sizing: border-box;
 }
 @media (prefers-color-scheme: dark) {
   .pp-root {
