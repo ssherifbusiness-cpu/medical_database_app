@@ -433,11 +433,10 @@ td {
   color: var(--color-action)
 }
 
-/* PATIENT CHECK-IN AND SHARED LOADING STYLES */
+/* Patient Check-In */
 
 .checkin-full {
     width: 100%;
-    min-width: 0;
     padding: 30px;
     color: var(--foreground);
     box-sizing: border-box;
@@ -458,13 +457,12 @@ td {
         opacity: 0.8;
     }
 
-/* Main Layout */
+/* Layout */
 
 .checkin-layout {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
-    align-items: stretch;
 }
 
 .checkin-box {
@@ -498,7 +496,7 @@ td {
 
 .checkin-form-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 15px;
 }
 
@@ -506,6 +504,7 @@ td {
     display: flex;
     flex-direction: column;
     gap: 7px;
+    min-width: 0;
 }
 
     .checkin-fields:last-child {
@@ -519,19 +518,18 @@ td {
 
     .checkin-fields input {
         width: 100%;
+        padding: 11px;
         background: var(--background);
         color: var(--foreground);
         border: 1px solid var(--foreground);
         border-radius: 6px;
-        padding: 11px;
         font-size: 14px;
-        outline: none;
         box-sizing: border-box;
     }
 
         .checkin-fields input:focus {
+            outline: 1px solid var(--color-action);
             border-color: var(--color-action);
-            box-shadow: 0 0 0 1px var(--color-action);
         }
 
 /* Buttons */
@@ -548,7 +546,7 @@ td {
     border-radius: 6px;
     font-size: 14px;
     font-weight: bold;
-    transition: background-color 0.2s;
+    cursor: pointer;
 }
 
 .checkin-button {
@@ -576,7 +574,7 @@ td {
     cursor: not-allowed;
 }
 
-/* Search Results */
+/* Patient Results */
 
 .checkin-results {
     display: flex;
@@ -584,26 +582,34 @@ td {
     gap: 10px;
     margin-top: 20px;
     padding-top: 15px;
-    border-top: 1px solid rgba(128, 128, 128, 0.35);
+    border-top: 1px solid gray;
     max-height: 260px;
     overflow-y: auto;
 }
 
-.checkin-patient-result {
+/* Patient and Appointment Cards */
+
+.checkin-patient-result,
+.checkin-appointment {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    text-align: left;
+    gap: 6px;
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     background: var(--background);
-    border: 1px solid rgba(128, 128, 128, 0.4);
-    border-radius: 7px;
     color: var(--foreground);
+    border: 1px solid gray;
+    border-radius: 7px;
+    text-align: left;
+    cursor: pointer;
 }
 
-    .checkin-patient-result span {
+    .checkin-patient-result span,
+    .checkin-appointment > span {
         font-size: 13px;
+    }
+
+    .checkin-patient-result span {
         opacity: 0.8;
     }
 
@@ -611,6 +617,10 @@ td {
     .checkin-appointment:hover:not(:disabled) {
         border-color: var(--color-action);
     }
+
+.checkin-selected {
+    border: 2px solid var(--color-action);
+}
 
 /* Selected Patient */
 
@@ -641,34 +651,12 @@ td {
     overflow-y: auto;
 }
 
-.checkin-appointment {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    width: 100%;
-    padding: 14px;
-    background: var(--background);
-    border: 1px solid rgba(128, 128, 128, 0.4);
-    border-radius: 7px;
-    color: var(--foreground);
-    text-align: left;
-}
-
 .checkin-appointment-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-}
-
-.checkin-appointment > span {
-    font-size: 13px;
-}
-
-.checkin-selected {
-    border: 2px solid var(--color-action);
-    background: color-mix( in srgb, var(--background) 90%, var(--color-action) );
 }
 
 /* Appointment Status */
@@ -697,9 +685,8 @@ td {
     flex-direction: column;
     gap: 12px;
     padding-top: 18px;
-    margin-top: 18px;
-    margin-bottom: 18px;
-    border-top: 1px solid rgba(128, 128, 128, 0.35);
+    margin: 18px 0;
+    border-top: 1px solid gray;
 }
 
     .checkin-verification label {
@@ -735,27 +722,17 @@ td {
     opacity: 0.7;
 }
 
-.checkin-error,
 .checkin-success {
     padding: 13px 16px;
     border-radius: 7px;
     margin-bottom: 15px;
     font-size: 14px;
-}
-
-.checkin-error {
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #fca5a5;
-}
-
-.checkin-success {
     background: #dcfce7;
     color: #166534;
     border: 1px solid #86efac;
 }
 
-/* Responsive Layout */
+/* Smaller Screens */
 
 @media (max-width: 1000px) {
     .checkin-layout {
@@ -776,7 +753,6 @@ td {
         flex-direction: column;
     }
 }
-
 
 /*
    GLOBAL LOADING ANIMATIONS
