@@ -15,12 +15,14 @@ interface PortalSidebarProps {
     title: string;
     links: SidebarLink[];
     children?: ReactNode;
+    profile?: ReactNode;
 }
 
 export default function PortalSidebar({
     title,
     links,
     children,
+    profile,
 }: PortalSidebarProps) {
     const pathname = usePathname();
 
@@ -29,6 +31,8 @@ export default function PortalSidebar({
             <h2 className="portal-sidebar-title">
                 {title}
             </h2>
+
+            {profile}
 
             <nav
                 className="portal-sidebar-nav"

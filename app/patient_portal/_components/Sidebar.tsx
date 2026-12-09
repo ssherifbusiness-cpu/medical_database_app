@@ -18,20 +18,19 @@ export default function Sidebar({ name }: { name: string }) {
           href: "/patient_portal",
         },
       ]}
-    >
-      <div className={styles.sidebarContent}>
-        <div className={styles.profile}>
-          <div className={styles.avatar} aria-hidden="true">
-            {initials || "?"}
-          </div>
-          <div>
-            <div className={styles.profileName}>
-              {name || "Your name"}
+      profile={
+        <div className={styles.sidebarContent}>
+          <div className={styles.profile}>
+            <div className={styles.avatar} aria-hidden="true">
+              {initials || "?"}
             </div>
-            <p className={styles.profileMeta}>Patient</p>
+            <div>
+              <div className={styles.profileName}>{name || "Your name"}</div>
+              <p className={styles.profileMeta}>Patient</p>
+            </div>
           </div>
         </div>
-      </div>
-    </PortalSidebar>
+      }
+    />
   );
 }
