@@ -1,4 +1,5 @@
 import React from "react";
+import licenses from '@/data/licenses.json'
 
 type Item = { term?: string; text: React.ReactNode; children?: Item[] };
 
@@ -666,6 +667,15 @@ export default function PrivacyPolicy() {
           </Section>
         </article>
       </div>
+      <hr className="p-2"/>
+            <div>Licenses</div>
+      <div>
+      {Object.entries(licenses).map(([pkgName, pkgData]: [string, any]) => (
+          <div key={pkgName}>{pkgData.name || pkgName}</div>
+      ))}
+    
+      </div>
+
     </div>
   );
 }
