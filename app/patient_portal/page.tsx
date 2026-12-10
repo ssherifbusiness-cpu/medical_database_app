@@ -12,6 +12,7 @@ type Appointment = {
     appointment_type: string | null;
     location_room: string | null;
     status: string;
+    cancellation_reason?: string | null;
 };
 
 type PortalData = Awaited<ReturnType<typeof getPortalData>> & { loadedAt: number };
@@ -41,13 +42,16 @@ function VisitDetails({ visit }: { visit: Appointment }) {
         <>
             <div className="checkin-appointment-header">
                 <strong>{formatDate(visit.scheduled_start_at)}</strong>
-                <span className={`checkin-status ${visit.status === "checked_in" ? "status-checked-in" : "status-scheduled"}`}>
-                    {visit.status === "checked_in" ? "Checked In" : capitalize(visit.status)}
+                <span className={`checkin-status ${visit.status === "checked_in" ? "status-checked-in" : visit.status === "cancelled" ? styles.statusCancelled : "status-scheduled"}`}>
+                    {visit.status === "checked_in" ? "Checked In" : visit.status === "cancelled" ? "Cancelled" : capitalize(visit.status)}
                 </span>
             </div>
             <p>{capitalize(visit.appointment_type || "General")} Appointment</p>
             <p>Room: {visit.location_room || "Not assigned"}</p>
             <p>Duration: {visit.duration_minutes} minutes</p>
+            {visit.status === "cancelled" && visit.cancellation_reason && (
+                <p>Reason: {visit.cancellation_reason}</p>
+            )}
         </>
     );
 }
@@ -146,7 +150,7 @@ export default function PatientPortal() {
                                 </section>
                             )}
                             <section className="checkin-box">
-                                <h2>Past Appointments</h2>
+                                <h2>Past and Cancelled Appointments</h2>
                                 <VisitList items={earlier} empty="No past appointments." />
                             </section>
                         </div>
