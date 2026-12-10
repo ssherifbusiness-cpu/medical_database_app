@@ -680,28 +680,31 @@ td {
 
 /* Verification */
 
-.checkin-verification {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-top: 18px;
-    margin: 18px 0;
-    border-top: 1px solid gray;
+.checkin-verification input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--color-action);
 }
 
-    .checkin-verification label {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 14px;
-        cursor: pointer;
-    }
+.checkin-verification input[type="number"] {
+    width: 100%;
+    height: auto;
+    appearance: textfield;
+}
 
-    .checkin-verification input {
-        width: 17px;
-        height: 17px;
-        accent-color: var(--color-action);
-    }
+.checkin-verification input[type="number"]::-webkit-inner-spin-button,
+.checkin-verification input[type="number"]::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+}
+
+.checkin-verification label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
 
 .checkin-complete {
     flex: none;

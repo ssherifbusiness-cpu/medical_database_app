@@ -392,13 +392,23 @@ export default function PatientCheckIn() {
 
                             <div className="checkin-fields">
                                 <label htmlFor="heightIn">Height (in)</label>
-                                <input id="heightIn" type="number" step="0.1" value={heightIn} disabled={busy}
-                                    onChange={(e) => setHeightIn(e.target.value)} />
+                                <input
+                                    id="heightIn"
+                                    type="number"
+                                    value={heightIn}
+                                    disabled={busy}
+                                    onChange={(e) => setHeightIn(e.target.value)}
+                                />
                             </div>
                             <div className="checkin-fields">
                                 <label htmlFor="weightLb">Weight (lb)</label>
-                                <input id="weightLb" type="number" step="0.1" value={weightLb} disabled={busy}
-                                    onChange={(e) => setWeightLb(e.target.value)} />
+                                <input
+                                    id="weightLb"
+                                    type="number"
+                                    value={weightLb}
+                                    disabled={busy}
+                                    onChange={(e) => setWeightLb(e.target.value)}
+                                />
                             </div>
                             {selectedPatient?.measurements_updated_at && (
                                 <p className="checkin-empty">
