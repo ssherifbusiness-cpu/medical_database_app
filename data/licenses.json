@@ -1,0 +1,687 @@
+{
+  "@babel/runtime@7.29.16": {
+    "licenses": "MIT",
+    "repository": "https://github.com/babel/babel",
+    "publisher": "The Babel Team",
+    "url": "https://babel.dev/team",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@babel\\runtime",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@babel\\runtime\\LICENSE"
+  },
+  "@img/colour@1.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/lovell/colour",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@img\\colour",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@img\\colour\\LICENSE.md"
+  },
+  "@img/sharp-win32-x64@0.35.5": {
+    "licenses": "Apache-2.0 AND LGPL-3.0-or-later",
+    "repository": "https://github.com/lovell/sharp",
+    "publisher": "Lovell Fuller",
+    "email": "npm@lovell.info",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@img\\sharp-win32-x64",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@img\\sharp-win32-x64\\LICENSE"
+  },
+  "@next/env@16.4.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/vercel/next.js",
+    "publisher": "Next.js Team",
+    "email": "support@vercel.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@next\\env",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@next\\env\\README.md"
+  },
+  "@next/swc-win32-x64-msvc@16.4.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/vercel/next.js",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@next\\swc-win32-x64-msvc",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@next\\swc-win32-x64-msvc\\README.md"
+  },
+  "@noble/ciphers@2.4.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/paulmillr/noble-ciphers",
+    "publisher": "Paul Miller",
+    "url": "https://paulmillr.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@noble\\ciphers",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@noble\\ciphers\\LICENSE"
+  },
+  "@noble/hashes@2.4.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/paulmillr/noble-hashes",
+    "publisher": "Paul Miller",
+    "url": "https://paulmillr.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@noble\\hashes",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@noble\\hashes\\LICENSE"
+  },
+  "@react-pdf/fns@3.1.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\fns",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\fns\\README.md"
+  },
+  "@react-pdf/font@4.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\font",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\font\\README.md"
+  },
+  "@react-pdf/hyphenate@0.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\hyphenate",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\hyphenate\\README.md"
+  },
+  "@react-pdf/image@3.1.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\image",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\image\\README.md"
+  },
+  "@react-pdf/layout@5.2.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\layout",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\layout\\README.md"
+  },
+  "@react-pdf/paginate@1.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\paginate",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\paginate\\README.md"
+  },
+  "@react-pdf/primitives@4.4.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\primitives",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\primitives\\README.md"
+  },
+  "@react-pdf/reconciler@2.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\reconciler",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\reconciler\\README.md"
+  },
+  "@react-pdf/render@4.7.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\render",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\render\\README.md"
+  },
+  "@react-pdf/renderer@4.9.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\renderer",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\renderer\\README.md"
+  },
+  "@react-pdf/stylesheet@6.3.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\stylesheet",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\stylesheet\\README.md"
+  },
+  "@react-pdf/svg@1.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\svg",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\svg\\README.md"
+  },
+  "@react-pdf/textkit@7.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\textkit",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\textkit\\README.md"
+  },
+  "@react-pdf/types@2.15.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/react-pdf",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\types",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\types\\README.md"
+  },
+  "@supabase/auth-js@2.117.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/supabase/supabase-js",
+    "publisher": "Supabase",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\auth-js",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\auth-js\\LICENSE"
+  },
+  "@supabase/functions-js@2.117.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/supabase/supabase-js",
+    "publisher": "Supabase",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\functions-js",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\functions-js\\LICENSE"
+  },
+  "@supabase/phoenix@0.4.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/supabase/phoenix",
+    "publisher": "Chris McCord",
+    "email": "chris@chrismccord.com",
+    "url": "https://www.phoenixframework.org",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\phoenix",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\phoenix\\LICENSE.md"
+  },
+  "@supabase/postgrest-js@2.117.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/supabase/supabase-js",
+    "publisher": "Supabase",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\postgrest-js",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\postgrest-js\\LICENSE"
+  },
+  "@supabase/realtime-js@2.117.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/supabase/supabase-js",
+    "publisher": "Supabase",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\realtime-js",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\realtime-js\\LICENSE"
+  },
+  "@supabase/ssr@0.12.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/supabase/ssr",
+    "publisher": "Supabase, Inc.",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\ssr",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\ssr\\LICENSE"
+  },
+  "@supabase/storage-js@2.117.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/supabase/supabase-js",
+    "publisher": "Supabase",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\storage-js",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\storage-js\\LICENSE"
+  },
+  "@supabase/supabase-js@2.117.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/supabase/supabase-js",
+    "publisher": "Supabase",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\supabase-js",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@supabase\\supabase-js\\LICENSE"
+  },
+  "@swc/helpers@0.5.23": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/swc-project/swc",
+    "publisher": "강동윤",
+    "email": "kdy1997.dev@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@swc\\helpers",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@swc\\helpers\\LICENSE"
+  },
+  "@types/fontkit@2.0.9": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@types\\fontkit",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@types\\fontkit\\LICENSE"
+  },
+  "@types/node@25.9.9": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@types\\node",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@types\\node\\LICENSE"
+  },
+  "@types/react@19.3.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@types\\react",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@types\\react\\LICENSE"
+  },
+  "abs-svg-path@0.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/jkroso/abs-svg-path",
+    "publisher": "Jake Rosoman",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\abs-svg-path",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\abs-svg-path\\Readme.md"
+  },
+  "baseline-browser-mapping@2.11.35": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/web-platform-dx/baseline-browser-mapping",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\baseline-browser-mapping",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\baseline-browser-mapping\\LICENSE.txt"
+  },
+  "bidi-js@1.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/lojjic/bidi-js",
+    "publisher": "Jason Johnston",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\bidi-js",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\bidi-js\\LICENSE.txt"
+  },
+  "brotli@2.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/devongovett/brotli.js",
+    "publisher": "Devon Govett",
+    "email": "devongovett@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\brotli",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\brotli\\readme.md"
+  },
+  "caniuse-lite@1.0.30001823": {
+    "licenses": "CC-BY-4.0",
+    "repository": "https://github.com/browserslist/caniuse-lite",
+    "publisher": "Ben Briggs",
+    "email": "beneb.info@gmail.com",
+    "url": "http://beneb.info",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\caniuse-lite",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\caniuse-lite\\LICENSE"
+  },
+  "client-only@0.0.1": {
+    "licenses": "MIT",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\client-only"
+  },
+  "color-name@2.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/colorjs/color-name",
+    "publisher": "Dmitry Iv",
+    "email": "dfcreative@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\color-string\\node_modules\\color-name",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\color-string\\node_modules\\color-name\\LICENSE"
+  },
+  "color-string@2.1.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/Qix-/color-string",
+    "publisher": "Josh Junon",
+    "url": "https://github.com/qix-",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\color-string",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\color-string\\LICENSE"
+  },
+  "cookie@1.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/jshttp/cookie",
+    "publisher": "Roman Shtylman",
+    "email": "shtylman@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\cookie",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\cookie\\LICENSE"
+  },
+  "csstype@3.2.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/frenic/csstype",
+    "publisher": "Fredrik Nicol",
+    "email": "fredrik.nicol@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\csstype",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\csstype\\LICENSE"
+  },
+  "detect-libc@2.1.2": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/lovell/detect-libc",
+    "publisher": "Lovell Fuller",
+    "email": "npm@lovell.info",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\detect-libc",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\detect-libc\\LICENSE"
+  },
+  "dfa@2.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/devongovett/dfa",
+    "publisher": "Devon Govett",
+    "email": "devongovett@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\dfa",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\dfa\\README.md"
+  },
+  "emoji-regex-xs@1.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/slevithan/emoji-regex-xs",
+    "publisher": "Steven Levithan",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\emoji-regex-xs",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\emoji-regex-xs\\LICENSE"
+  },
+  "events@3.3.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/Gozala/events",
+    "publisher": "Irakli Gozalishvili",
+    "email": "rfobic@gmail.com",
+    "url": "http://jeditoolkit.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\events",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\events\\LICENSE"
+  },
+  "fflate@0.8.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/101arrowz/fflate",
+    "publisher": "Arjun Barrett",
+    "email": "arjunbarrett@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\fflate",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\fflate\\LICENSE"
+  },
+  "fontkit@3.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/foliojs/fontkit",
+    "publisher": "Devon Govett",
+    "email": "devongovett@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\fontkit",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\fontkit\\LICENSE"
+  },
+  "hsl-to-hex@1.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/davidmarkclements/hsl-to-hex",
+    "publisher": "David Mark Clements",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\hsl-to-hex",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\hsl-to-hex\\readme.md"
+  },
+  "hsl-to-rgb-for-reals@1.1.1": {
+    "licenses": "ISC",
+    "repository": "https://github.com/davidmarkclements/hsl_rgb_converter",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\hsl-to-rgb-for-reals",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\hsl-to-rgb-for-reals\\README.md"
+  },
+  "hyphen@1.6.6": {
+    "licenses": "ISC",
+    "repository": "https://github.com/ytiurin/hyphen",
+    "publisher": "Eugene Tiurin",
+    "email": "yevhentiurin@gmail.com",
+    "url": "https://github.com/ytiurin",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\hyphen",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\hyphen\\LICENSE"
+  },
+  "iceberg-js@0.8.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/supabase/iceberg-js",
+    "publisher": "mandarini",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\iceberg-js",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\iceberg-js\\LICENSE"
+  },
+  "inherits@2.0.4": {
+    "licenses": "ISC",
+    "repository": "https://github.com/isaacs/inherits",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\inherits",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\inherits\\LICENSE"
+  },
+  "is-url@1.2.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/segmentio/is-url",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\is-url",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\is-url\\LICENSE-MIT"
+  },
+  "jay-peg@1.1.2": {
+    "licenses": "MIT",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\jay-peg",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\jay-peg\\LICENSE"
+  },
+  "js-tokens@4.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/lydell/js-tokens",
+    "publisher": "Simon Lydell",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\js-tokens",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\js-tokens\\LICENSE"
+  },
+  "linebreak@2.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/devongovett/linebreaker",
+    "publisher": "Devon Govett",
+    "email": "devongovett@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\linebreak",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\linebreak\\LICENSE"
+  },
+  "loose-envify@1.4.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/zertosh/loose-envify",
+    "publisher": "Andres Suarez",
+    "email": "zertosh@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\loose-envify",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\loose-envify\\LICENSE"
+  },
+  "lucide-react@1.70.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/lucide-icons/lucide",
+    "publisher": "Eric Fennis",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\lucide-react",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\lucide-react\\LICENSE"
+  },
+  "media-engine@2.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/diegomura/media-engine",
+    "publisher": "Diego Muracciole",
+    "email": "diegomuracciole@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\media-engine",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\media-engine\\README.md"
+  },
+  "medical_database_app@0.1.0": {
+    "licenses": "UNLICENSED",
+    "private": true,
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\README.md"
+  },
+  "nanoid@3.3.20": {
+    "licenses": "MIT",
+    "repository": "https://github.com/ai/nanoid",
+    "publisher": "Andrey Sitnik",
+    "email": "andrey@sitnik.ru",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\nanoid",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\nanoid\\LICENSE"
+  },
+  "next@16.4.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/vercel/next.js",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\next",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\next\\license.md"
+  },
+  "normalize-svg-path@1.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/jkroso/normalize-svg-path",
+    "publisher": "Jake Rosoman",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\normalize-svg-path",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\normalize-svg-path\\license.md"
+  },
+  "object-assign@4.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/sindresorhus/object-assign",
+    "publisher": "Sindre Sorhus",
+    "email": "sindresorhus@gmail.com",
+    "url": "sindresorhus.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\object-assign",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\object-assign\\license"
+  },
+  "parse-svg-path@0.1.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/jkroso/parse-svg-path",
+    "publisher": "Jake Rosoman",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\parse-svg-path",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\parse-svg-path\\License"
+  },
+  "pdfkit@0.21.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/foliojs/pdfkit",
+    "publisher": "Devon Govett",
+    "email": "devongovett@gmail.com",
+    "url": "http://badassjs.com/",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\pdfkit",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\pdfkit\\LICENSE"
+  },
+  "picocolors@1.1.1": {
+    "licenses": "ISC",
+    "repository": "https://github.com/alexeyraspopov/picocolors",
+    "publisher": "Alexey Raspopov",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\picocolors",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\picocolors\\LICENSE"
+  },
+  "png-js@3.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/devongovett/png.js",
+    "publisher": "Devon Govett",
+    "email": "devongovett@gmail.com",
+    "url": "http://badassjs.com/",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\png-js",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\png-js\\LICENSE"
+  },
+  "postcss-value-parser@4.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/TrySound/postcss-value-parser",
+    "publisher": "Bogdan Chadkin",
+    "email": "trysound@yandex.ru",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\postcss-value-parser",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\postcss-value-parser\\LICENSE"
+  },
+  "postcss@8.5.23": {
+    "licenses": "MIT",
+    "repository": "https://github.com/postcss/postcss",
+    "publisher": "Andrey Sitnik",
+    "email": "andrey@sitnik.es",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\next\\node_modules\\postcss",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\next\\node_modules\\postcss\\LICENSE"
+  },
+  "prop-types@15.8.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/facebook/prop-types",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\prop-types",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\prop-types\\LICENSE"
+  },
+  "queue@6.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/jessetane/queue",
+    "publisher": "Jesse Tane",
+    "email": "jesse.tane@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\queue",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\queue\\LICENSE"
+  },
+  "react-dom@19.2.8": {
+    "licenses": "MIT",
+    "repository": "https://github.com/react/react",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\react-dom",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\react-dom\\LICENSE"
+  },
+  "react-is@16.13.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/facebook/react",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\react-is",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\react-is\\LICENSE"
+  },
+  "react-spinners@0.17.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/davidhu2000/react-spinners",
+    "publisher": "David Hu",
+    "url": "https://www.davidhu.io",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\react-spinners",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\react-spinners\\LICENSE"
+  },
+  "react@19.2.8": {
+    "licenses": "MIT",
+    "repository": "https://github.com/react/react",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\react",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\react\\LICENSE"
+  },
+  "require-from-string@2.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/floatdrop/require-from-string",
+    "publisher": "Vsevolod Strukchinsky",
+    "email": "floatdrop@gmail.com",
+    "url": "github.com/floatdrop",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\require-from-string",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\require-from-string\\license"
+  },
+  "restructure@3.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/devongovett/restructure",
+    "publisher": "Devon Govett",
+    "email": "devongovett@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\restructure",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\restructure\\LICENSE"
+  },
+  "scheduler@0.25.0-rc-603e6108-20241029": {
+    "licenses": "MIT",
+    "repository": "https://github.com/facebook/react",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\reconciler\\node_modules\\scheduler",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\@react-pdf\\reconciler\\node_modules\\scheduler\\LICENSE"
+  },
+  "scheduler@0.27.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/facebook/react",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\scheduler",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\scheduler\\LICENSE"
+  },
+  "semver@7.8.5": {
+    "licenses": "ISC",
+    "repository": "https://github.com/npm/node-semver",
+    "publisher": "GitHub Inc.",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\sharp\\node_modules\\semver",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\sharp\\node_modules\\semver\\LICENSE"
+  },
+  "sharp@0.35.5": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/lovell/sharp",
+    "publisher": "Lovell Fuller",
+    "email": "npm@lovell.info",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\sharp",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\sharp\\LICENSE"
+  },
+  "simple-icons@16.36.0": {
+    "licenses": "CC0-1.0",
+    "repository": "https://github.com/simple-icons/simple-icons",
+    "publisher": "Simple Icons Collaborators",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\simple-icons",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\simple-icons\\LICENSE.md"
+  },
+  "source-map-js@1.2.2": {
+    "licenses": "BSD-3-Clause",
+    "repository": "https://github.com/7rulnik/source-map-js",
+    "publisher": "Valentin 7rulnik Semirulnik",
+    "email": "v7rulnik@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\source-map-js",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\source-map-js\\LICENSE"
+  },
+  "styled-jsx@5.1.6": {
+    "licenses": "MIT",
+    "repository": "https://github.com/vercel/styled-jsx",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\styled-jsx",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\styled-jsx\\license.md"
+  },
+  "svg-arc-to-cubic-bezier@3.2.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/colinmeinke/svg-arc-to-cubic-bezier",
+    "publisher": "Colin Meinke",
+    "email": "hello@colinmeinke.com",
+    "url": "https://colinmeinke.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\svg-arc-to-cubic-bezier",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\svg-arc-to-cubic-bezier\\LICENSE.md"
+  },
+  "tslib@2.8.1": {
+    "licenses": "0BSD",
+    "repository": "https://github.com/Microsoft/tslib",
+    "publisher": "Microsoft Corp.",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\tslib",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\tslib\\LICENSE.txt"
+  },
+  "undici-types@7.24.6": {
+    "licenses": "MIT",
+    "repository": "https://github.com/nodejs/undici",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\undici-types",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\undici-types\\LICENSE"
+  },
+  "unicode-properties@2.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/devongovett/unicode-properties",
+    "publisher": "Devon Govett",
+    "email": "devongovett@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\unicode-properties",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\unicode-properties\\LICENSE"
+  },
+  "unicode-trie@3.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/devongovett/unicode-trie",
+    "publisher": "Devon Govett",
+    "email": "devongovett@gmail.com",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\unicode-trie",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\unicode-trie\\LICENSE"
+  },
+  "yoga-layout@3.2.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/facebook/yoga",
+    "publisher": "Meta Open Source",
+    "path": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\yoga-layout",
+    "licenseFile": "C:\\Users\\swimn\\OneDrive\\Documents\\Medical-Database-App\\medical_database_app\\node_modules\\yoga-layout\\README.md"
+  }
+}
